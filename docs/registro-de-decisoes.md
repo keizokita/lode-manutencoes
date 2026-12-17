@@ -222,3 +222,11 @@ O usuário pediu para melhorar a análise usando como referência o Instagram da
 SPEC-06 v1.0 **aprovada**.
 
 **Passo 3 concluído.**
+
+---
+
+## Passo 4 — Desenvolvimento (17/12/2026)
+
+| ID | Decisão | Status | Motivo |
+|---|---|---|---|
+| D-057 | O serviço `backend` do Docker Compose usa o fuso `America/Sao_Paulo` | **Aprovada** pelo usuário | O contêiner usava UTC. Das 21h à meia-noite no Brasil, "hoje" já era o dia seguinte, e a API aceitava uma data de instalação futura (RN-04) |
