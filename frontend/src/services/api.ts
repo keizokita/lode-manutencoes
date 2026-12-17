@@ -41,3 +41,7 @@ export function editar(id: number, dados: DadosEquipamento) {
 export function alterarStatus(id: number, status: Status) {
   return http.patch(`/${id}/status`, { status })
 }
+
+export function desativar(id: number) {
+  return http.delete(`/${id}`)
+}

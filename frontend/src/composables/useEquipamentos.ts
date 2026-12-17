@@ -85,6 +85,8 @@ export function useEquipamentos() {
   const alterarStatus = (id: number, status: Status) =>
     executarNoCard(api.alterarStatus(id, status), 'Status alterado')
 
+  const desativar = (id: number) => executarNoCard(api.desativar(id), 'Equipamento desativado')
+
   onMounted(carregar)
 
   return {
@@ -99,5 +101,6 @@ export function useEquipamentos() {
     cadastrar,
     editar,
     alterarStatus,
+    desativar,
   }
 }
