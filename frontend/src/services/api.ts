@@ -50,3 +50,7 @@ export function alterarStatus(id: number, status: Status) {
 export function desativar(id: number) {
   return http.delete(`/${id}`)
 }
+
+export function reativar(id: number) {
+  return http.patch(`/${id}/reativar`)
+}

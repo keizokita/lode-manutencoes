@@ -29,6 +29,7 @@ const {
   editar,
   alterarStatus,
   desativar,
+  reativar,
 } = useEquipamentos()
 
 const cadastrando = ref(false)
@@ -80,6 +81,7 @@ const emExclusao = ref<Equipamento | null>(null)
           :equipamento="equipamento"
           @editar="emEdicao = equipamento"
           @excluir="emExclusao = equipamento"
+          @reativar="reativar(equipamento.id)"
           @alterar-status="(status) => alterarStatus(equipamento.id, status)"
         />
       </li>
