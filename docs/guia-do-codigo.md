@@ -41,4 +41,33 @@ src/
 - **Sem bibliotecas de componentes, rotas ou estado.** Menos dependências, e o código mostra o Vue de verdade.
 
 ## Onde estão as principais classes
-*Seção preenchida pelo agente de desenvolvimento ao final da implementação, com os nomes e links reais: primeiro o diagrama de classes UML em PNG (SPEC-07, RF-44), depois o mapa das classes (RF-39).*
+### Diagrama de classes do back-end
+![Diagrama de classes do back-end](imagens/diagrama-classes.png)
+
+As regras de negócio estão nos métodos da entidade `Equipamento`; o service só orquestra (ADR-0004). Getters e métodos privados ficaram de fora. Fonte: [`diagrama-classes.mmd`](imagens/diagrama-classes.mmd).
+
+### Back-end
+| Arquivo | O que faz | Origem |
+|---|---|---|
+| [`Equipamento.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/domain/Equipamento.java) | A entidade e as regras: validar dados, alterar status, desativar e reativar | SPEC-01, ADR-0004 |
+| [`NomeNormalizador.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/domain/NomeNormalizador.java) | Tira acentos, maiúsculas e espaços das pontas, para comparar nomes | RN-10, ADR-0005 |
+| [`EquipamentoService.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/service/EquipamentoService.java) | Orquestra as 7 operações e confere se o nome já está em uso | SPEC-02, ADR-0003 |
+| [`EquipamentoController.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/controller/EquipamentoController.java) | Os endpoints de `/api/equipamentos`, com a documentação do Swagger | SPEC-02 |
+| [`EquipamentoRepository.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/repository/EquipamentoRepository.java) | As consultas ao banco, incluindo os filtros da lista | ADR-0010 |
+| [`EquipamentoCadastroRequest.java`](../backend/src/main/java/br/com/lode/manutencoes/equipamento/dto/EquipamentoCadastroRequest.java) | Dados de entrada do cadastro, com a primeira camada de validação | ADR-0004, ADR-0009 |
+| [`TratadorGlobalDeErros.java`](../backend/src/main/java/br/com/lode/manutencoes/shared/error/TratadorGlobalDeErros.java) | Transforma exceções em respostas 400, 404, 409, 422 e 500, num formato único | SPEC-02, ADR-0008 |
+| [`V1__cria_tabela_equipamento.sql`](../backend/src/main/resources/db/migration/V1__cria_tabela_equipamento.sql) | Cria a tabela e o índice de nome único entre ativos | ADR-0005, ADR-0006 |
+| [`EquipamentoStatusTest.java`](../backend/src/test/java/br/com/lode/manutencoes/equipamento/domain/EquipamentoStatusTest.java) | Teste obrigatório da alteração de status (T-02), sem subir o Spring | SPEC-04 |
+| [`EquipamentoApiTest.java`](../backend/src/test/java/br/com/lode/manutencoes/equipamento/api/EquipamentoApiTest.java) | Testa a API inteira com um PostgreSQL real (T-10) | SPEC-04, ADR-0013 |
+
+### Front-end
+| Arquivo | O que faz | Origem |
+|---|---|---|
+| [`App.vue`](../frontend/src/App.vue) | Monta a tela: filtros, lista, estados vazios e janelas | SPEC-03 |
+| [`useEquipamentos.ts`](../frontend/src/composables/useEquipamentos.ts) | Estado da tela: lista, filtros, carregamento, avisos e operações | ADR-0010, ADR-0011 |
+| [`api.ts`](../frontend/src/services/api.ts) | Única parte que chama a API; converte os erros para a tela | SPEC-02, ADR-0011 |
+| [`urlFiltros.ts`](../frontend/src/utils/urlFiltros.ts) | Lê e grava os filtros no endereço da página | RF-21 |
+| [`EquipamentoCard.vue`](../frontend/src/components/EquipamentoCard.vue) | O card: cor por status, alteração de status e ações | RF-07, RF-08, RF-11 |
+| [`EquipamentoForm.vue`](../frontend/src/components/EquipamentoForm.vue) | Janela de cadastro e edição, com os erros da API em cada campo | RF-10 |
+| [`rotulos.ts`](../frontend/src/constants/rotulos.ts) | Textos de tipo e status, e as cores de cada status | SPEC-02, RF-08 |
+| [`tokens.css`](../frontend/src/assets/tokens.css) | Todas as cores, fontes, espaços e durações | SPEC-06 |
