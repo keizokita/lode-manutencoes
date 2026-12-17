@@ -113,6 +113,10 @@ p {
   border-color: var(--cor-primaria);
 }
 
+.campo[aria-invalid='true'] {
+  border-color: var(--status-critico);
+}
+
 .selo {
   display: inline-block;
   padding: var(--espaco-1) var(--espaco-3);
@@ -219,12 +223,15 @@ p {
     padding: var(--espaco-2) var(--espaco-3);
     border-radius: var(--raio-botao);
     cursor: pointer;
-    transition: background-color var(--duracao-rapida) var(--curva);
+    transition: var(--duracao-rapida) var(--curva);
+    transition-property: background-color, color, padding-left;
   }
 
   select.campo option:hover,
   select.campo option:focus-visible {
-    background: var(--cor-fundo);
+    padding-left: var(--espaco-4);
+    background: var(--cor-realce);
+    color: var(--cor-primaria);
   }
 
   select.campo option:checked {

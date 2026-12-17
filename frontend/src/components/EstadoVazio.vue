@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { vSurgir } from '@/utils/surgir'
+
 defineProps<{ mensagem: string }>()
 </script>
 
 <template>
-  <div class="vazio">
+  <div v-surgir class="vazio">
     <p class="palavra" aria-hidden="true">opa<span class="exclamacao">!</span></p>
     <p>{{ mensagem }}</p>
     <slot />

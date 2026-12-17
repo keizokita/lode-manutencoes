@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, reactive, ref, useTemplateRef } from 'vue'
 
+import CampoData from '@/components/CampoData.vue'
 import Janela from '@/components/Janela.vue'
 import { CORES_STATUS, ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
 import { ErroApi } from '@/services/api'
@@ -81,11 +82,9 @@ const acessibilidade = (campo: string) => ({
 
       <div>
         <label for="dataInstalacao">Data de instalação</label>
-        <input
+        <CampoData
           id="dataInstalacao"
           v-model="dados.dataInstalacao"
-          type="date"
-          class="campo"
           v-bind="acessibilidade('dataInstalacao')"
         />
         <p v-if="erros.dataInstalacao" id="erro-dataInstalacao" class="erro">
@@ -128,10 +127,6 @@ label {
   display: block;
   margin-bottom: var(--espaco-1);
   font: 600 14px/1.4 var(--fonte-titulo);
-}
-
-.campo[aria-invalid='true'] {
-  border-color: var(--status-critico);
 }
 
 .erro {

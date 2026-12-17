@@ -90,7 +90,7 @@ frontend/
     ├── assets/tokens.css       cores, fontes, espaçamentos da SPEC-06
     ├── assets/marca/           logotipos oficiais da LODE (SPEC-06, RF-32)
     ├── components/             EquipamentoCard, EquipamentoForm, FiltroNome, FiltroStatus,
-    │                           SeletorSituacao, ConfirmacaoDialog, Mensagem
+    │                           SeletorSituacao, CampoData, ConfirmacaoDialog, Mensagem
     ├── composables/            useEquipamentos.ts
     ├── services/               api.ts (instância axios + interceptor de erros)
     ├── types/                  equipamento.ts (tipos espelhando a SPEC-02)
