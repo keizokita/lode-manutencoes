@@ -2,10 +2,12 @@
 import Cabecalho from '@/components/Cabecalho.vue'
 import EquipamentoCard from '@/components/EquipamentoCard.vue'
 import EstadoVazio from '@/components/EstadoVazio.vue'
+import FiltroNome from '@/components/FiltroNome.vue'
 import IndicadorCarregamento from '@/components/IndicadorCarregamento.vue'
 import { useEquipamentos } from '@/composables/useEquipamentos'
 
-const { equipamentos, carregando, erroAoCarregar, carregar } = useEquipamentos()
+const { equipamentos, carregando, buscando, erroAoCarregar, nome, nomeAplicado, carregar } =
+  useEquipamentos()
 </script>
 
 <template>
@@ -13,6 +15,10 @@ const { equipamentos, carregando, erroAoCarregar, carregar } = useEquipamentos()
 
   <main class="area">
     <h1 class="titulo">equipamentos</h1>
+
+    <div class="filtros">
+      <FiltroNome v-model="nome" :buscando="buscando && !carregando" />
+    </div>
 
     <div v-if="carregando" class="centro">
       <IndicadorCarregamento :tamanho="32" />
@@ -22,6 +28,11 @@ const { equipamentos, carregando, erroAoCarregar, carregar } = useEquipamentos()
       <p>Não foi possível carregar os equipamentos</p>
       <button type="button" class="botao" @click="carregar">Tentar novamente</button>
     </div>
+
+    <EstadoVazio
+      v-else-if="equipamentos.length === 0 && nomeAplicado"
+      :mensagem="`Nenhum equipamento encontrado para '${nomeAplicado}'`"
+    />
 
     <EstadoVazio v-else-if="equipamentos.length === 0" mensagem="Nenhum equipamento cadastrado" />
 
@@ -44,6 +55,13 @@ const { equipamentos, carregando, erroAoCarregar, carregar } = useEquipamentos()
   margin-bottom: var(--espaco-5);
   color: var(--cor-primaria);
   font: 700 32px/1.2 var(--fonte-titulo);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-5);
 }
 
 .centro {

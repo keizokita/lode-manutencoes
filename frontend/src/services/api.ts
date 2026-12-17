@@ -25,6 +25,6 @@ http.interceptors.response.use(undefined, (erro) => {
   throw new ErroApi(corpo.mensagem, Object.fromEntries(campos))
 })
 
-export async function listar(): Promise<Equipamento[]> {
-  return (await http.get<Equipamento[]>('')).data
+export async function listar(nome: string, signal: AbortSignal): Promise<Equipamento[]> {
+  return (await http.get<Equipamento[]>('', { params: { nome: nome || undefined }, signal })).data
 }
