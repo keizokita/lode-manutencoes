@@ -1,9 +1,13 @@
 <script setup lang="ts">
-import { ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
+import { computed } from 'vue'
+
+import { CORES_STATUS, ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
 import type { Equipamento } from '@/types/equipamento'
 import { formatarData } from '@/utils/formatarData'
 
-defineProps<{ equipamento: Equipamento }>()
+const props = defineProps<{ equipamento: Equipamento }>()
+
+const cores = computed(() => CORES_STATUS[props.equipamento.status])
 </script>
 
 <template>
@@ -24,6 +28,7 @@ defineProps<{ equipamento: Equipamento }>()
   gap: var(--espaco-2);
   height: 100%;
   padding: var(--espaco-4);
+  border-left: 4px solid v-bind('cores.faixa');
   border-radius: var(--raio-card);
   background: var(--cor-superficie);
   box-shadow: var(--sombra-card);
@@ -39,6 +44,7 @@ defineProps<{ equipamento: Equipamento }>()
 }
 
 .selo {
-  margin-left: calc(-1 * var(--espaco-1));
+  background: v-bind('cores.fundo');
+  color: v-bind('cores.texto');
 }
 </style>
