@@ -21,6 +21,7 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import tools.jackson.databind.exc.InvalidFormatException;
 
@@ -64,6 +65,12 @@ public class TratadorGlobalDeErros {
 	@ExceptionHandler
 	ResponseEntity<ErroResponse> parametroInvalido(MethodArgumentTypeMismatchException e) {
 		return dadosInvalidos("Parâmetro inválido: " + e.getName());
+	}
+
+	@ExceptionHandler
+	ResponseEntity<ErroResponse> parametroForaDaLista(HandlerMethodValidationException e) {
+		String parametro = e.getParameterValidationResults().getFirst().getMethodParameter().getParameterName();
+		return dadosInvalidos("Parâmetro inválido: " + parametro);
 	}
 
 	@ExceptionHandler
