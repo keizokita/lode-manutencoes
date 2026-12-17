@@ -22,6 +22,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -99,7 +100,18 @@ class EquipamentoApiTest {
 			.andExpect(status().isBadRequest())
 			.andExpect(jsonPath("$.campos[0].campo").value("tipo"))
 			.andExpect(jsonPath("$.campos[0].mensagem")
-				.value("Tipo inválido. Valores aceitos: BOMBA, PAINEL, TUBULACAO"));
+				.value("Tipo inválido. Valores aceitos: BOMBA, PAINEL, TUBULACAO, "
+						+ "RESERVATORIO, VALVULA, FILTRO, HIDROMETRO, SENSOR_NIVEL"));
+	}
+
+	@ParameterizedTest(name = "{0}")
+	@EnumSource(Tipo.class)
+	@DisplayName("CA-01.2 — todo tipo da lista é aceito pela API e pelo banco")
+	void deveCadastrarTodosOsTipos(Tipo tipo) throws Exception {
+		enviar(post(URL), """
+				{"nome": "Equipamento", "tipo": "%s", "dataInstalacao": "2024-03-15"}""".formatted(tipo))
+			.andExpect(status().isCreated())
+			.andExpect(jsonPath("$.tipo").value(tipo.name()));
 	}
 
 	@Test

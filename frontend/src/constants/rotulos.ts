@@ -4,6 +4,11 @@ export const ROTULOS_TIPO: Record<Tipo, string> = {
   BOMBA: 'Bomba',
   PAINEL: 'Painel',
   TUBULACAO: 'Tubulação',
+  RESERVATORIO: 'Reservatório',
+  VALVULA: 'Válvula',
+  FILTRO: 'Filtro',
+  HIDROMETRO: 'Hidrômetro',
+  SENSOR_NIVEL: 'Sensor de Nível',
 }
 
 export const ROTULOS_STATUS: Record<Status, string> = {
