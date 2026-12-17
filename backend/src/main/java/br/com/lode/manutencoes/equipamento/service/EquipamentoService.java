@@ -4,6 +4,7 @@ import java.util.List;
 
 import br.com.lode.manutencoes.equipamento.domain.Equipamento;
 import br.com.lode.manutencoes.equipamento.domain.NomeNormalizador;
+import br.com.lode.manutencoes.equipamento.domain.Status;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoEdicaoRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
@@ -57,6 +58,13 @@ public class EquipamentoService {
 			throw new NomeEmUsoException();
 		}
 		equipamento.editar(request.nome(), request.tipo(), request.dataInstalacao());
+		return EquipamentoResponse.de(repository.save(equipamento));
+	}
+
+	@Transactional
+	public EquipamentoResponse alterarStatus(Long id, Status novoStatus) {
+		Equipamento equipamento = buscar(id);
+		equipamento.alterarStatus(novoStatus);
 		return EquipamentoResponse.de(repository.save(equipamento));
 	}
 
