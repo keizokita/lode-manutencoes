@@ -13,4 +13,6 @@ public interface EquipamentoRepository extends JpaRepository<Equipamento, Long> 
 
 	boolean existsByNomeNormalizadoAndAtivoTrue(String nomeNormalizado);
 
+	boolean existsByNomeNormalizadoAndAtivoTrueAndIdNot(String nomeNormalizado, Long id);
+
 }

@@ -3,6 +3,7 @@ package br.com.lode.manutencoes.equipamento.controller;
 import java.util.List;
 
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
+import br.com.lode.manutencoes.equipamento.dto.EquipamentoEdicaoRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
 import br.com.lode.manutencoes.equipamento.service.EquipamentoService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -13,6 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -52,6 +54,13 @@ public class EquipamentoController {
 	@Operation(summary = "RF-03 — Cadastrar equipamento", description = "Erros: 400 e 409.")
 	public EquipamentoResponse cadastrar(@Valid @RequestBody EquipamentoCadastroRequest request) {
 		return service.cadastrar(request);
+	}
+
+	@PutMapping("/{id}")
+	@Operation(summary = "RF-04 — Editar equipamento",
+			description = "Muda nome, tipo e data; nunca o status. Erros: 400, 404, 409 e 422.")
+	public EquipamentoResponse editar(@PathVariable Long id, @Valid @RequestBody EquipamentoEdicaoRequest request) {
+		return service.editar(id, request);
 	}
 
 }
