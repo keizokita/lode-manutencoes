@@ -75,6 +75,18 @@ public class EquipamentoService {
 		repository.save(equipamento);
 	}
 
+	/** Num ativo, a entidade recusa a reativação (RN-11) e a checagem de nome não se aplica. */
+	@Transactional
+	public EquipamentoResponse reativar(Long id) {
+		Equipamento equipamento = buscar(id);
+		if (!equipamento.isAtivo()
+				&& repository.existsByNomeNormalizadoAndAtivoTrue(equipamento.getNomeNormalizado())) {
+			throw new NomeEmUsoException();
+		}
+		equipamento.reativar();
+		return EquipamentoResponse.de(repository.save(equipamento));
+	}
+
 	private Equipamento buscar(Long id) {
 		return repository.findById(id).orElseThrow(EquipamentoNaoEncontradoException::new);
 	}

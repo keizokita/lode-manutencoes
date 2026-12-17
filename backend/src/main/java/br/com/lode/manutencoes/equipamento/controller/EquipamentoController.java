@@ -82,4 +82,11 @@ public class EquipamentoController {
 		service.desativar(id);
 	}
 
+	@PatchMapping("/{id}/reativar")
+	@Operation(summary = "RF-17 — Reativar equipamento",
+			description = "Devolve o status de antes da desativação. Erros: 404, 409 e 422.")
+	public EquipamentoResponse reativar(@PathVariable Long id) {
+		return service.reativar(id);
+	}
+
 }
