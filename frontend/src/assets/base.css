@@ -113,6 +113,10 @@ p {
   border-color: var(--cor-primaria);
 }
 
+.campo[aria-invalid='true'] {
+  border-color: var(--status-critico);
+}
+
 .selo {
   display: inline-block;
   padding: var(--espaco-1) var(--espaco-3);
