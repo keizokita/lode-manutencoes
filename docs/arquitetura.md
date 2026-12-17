@@ -89,12 +89,12 @@ frontend/
     ├── App.vue                 tela única
     ├── assets/tokens.css       cores, fontes, espaçamentos da SPEC-06
     ├── assets/marca/           logotipos oficiais da LODE (SPEC-06, RF-32)
-    ├── components/             EquipamentoCard, EquipamentoForm, FiltroNome,
+    ├── components/             EquipamentoCard, EquipamentoForm, FiltroNome, FiltroStatus,
     │                           SeletorSituacao, ConfirmacaoDialog, Mensagem
     ├── composables/            useEquipamentos.ts
     ├── services/               api.ts (instância axios + interceptor de erros)
     ├── types/                  equipamento.ts (tipos espelhando a SPEC-02)
-    ├── utils/                  formatarData.ts, urlFiltros.ts (filtros ↔ endereço da página)
+    ├── utils/                  formatarData.ts, surgir.ts, urlFiltros.ts (filtros ↔ endereço da página)
     └── constants/              rotulos.ts (textos e cores de tipo e status)
 ```
 
