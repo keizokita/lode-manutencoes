@@ -1,0 +1,107 @@
+/* Estilos comuns a toda a tela: botões, campos e selos (SPEC-06, Componentes). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: 400 15px/1.6 var(--fonte-texto);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio-botao);
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
+  font: 600 14px/1.4 var(--fonte-titulo);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.botao:hover {
+  border-color: var(--cor-primaria-escura);
+  background: var(--cor-primaria-escura);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.botao--secundario {
+  background: var(--cor-superficie);
+  color: var(--cor-primaria);
+}
+
+.botao--secundario:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-fundo);
+}
+
+.botao--perigo {
+  border-color: var(--status-critico);
+  background: var(--cor-superficie);
+  color: var(--status-critico);
+}
+
+.botao--perigo:hover {
+  border-color: var(--status-critico);
+  background: var(--status-critico-fundo);
+}
+
+.botao--perigo-cheio,
+.botao--perigo-cheio:hover {
+  border-color: var(--status-critico);
+  background: var(--status-critico);
+  color: var(--cor-superficie);
+}
+
+.campo {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-botao);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  font: 400 15px/1.4 var(--fonte-texto);
+}
+
+.campo:focus {
+  border-color: var(--cor-primaria);
+}
+
+.selo {
+  display: inline-block;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pilula);
+  font: 600 12px/1.4 var(--fonte-titulo);
+}
+
+/* Selo no estilo da LODE: pílula com maiúsculas espaçadas (RF-27) */
+.selo--lode {
+  text-transform: uppercase;
+  letter-spacing: 3.2px;
+}

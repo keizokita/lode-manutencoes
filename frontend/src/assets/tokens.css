@@ -1,0 +1,38 @@
+/* Única fonte de cores, fontes, raios, sombras e espaçamentos (SPEC-06, RNF-04). */
+:root {
+  --cor-primaria: #820ad1;
+  --cor-primaria-escura: #5e0799;
+  --cor-secundaria: #02e3e5;
+  --cor-acento: #d8e018;
+  --cor-fundo: #f6f3fa;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1b1b1f;
+  --cor-texto-suave: #5c5966;
+  --cor-borda: #e3ddeb;
+
+  --status-operacional: #1e7b34;
+  --status-operacional-fundo: #e6f4ea;
+  --status-manutencao: #d98e00;
+  --status-manutencao-fundo: #fff3d6;
+  --status-manutencao-texto: #8a5300;
+  --status-critico: #b42318;
+  --status-critico-fundo: #fdecea;
+  --status-desativado: #5e5e5e;
+  --status-desativado-fundo: #efefef;
+
+  --fonte-titulo: 'Montserrat', sans-serif;
+  --fonte-texto: 'Open Sans', sans-serif;
+
+  --raio-botao: 8px;
+  --raio-card: 12px;
+  --raio-pilula: 16px;
+
+  --sombra-card: 0 2px 8px rgba(130, 10, 209, 0.08);
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+}
