@@ -1,6 +1,9 @@
 package br.com.lode.manutencoes.equipamento.service;
 
+import java.util.List;
+
 import br.com.lode.manutencoes.equipamento.domain.Equipamento;
+import br.com.lode.manutencoes.equipamento.domain.NomeNormalizador;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
 import br.com.lode.manutencoes.equipamento.exception.NomeEmUsoException;
@@ -16,6 +19,16 @@ public class EquipamentoService {
 
 	public EquipamentoService(EquipamentoRepository repository) {
 		this.repository = repository;
+	}
+
+	@Transactional(readOnly = true)
+	public List<EquipamentoResponse> listar(boolean ativo, String nome) {
+		return repository
+			.findByAtivoAndNomeNormalizadoContainingOrderByNomeNormalizadoAscIdAsc(ativo,
+					NomeNormalizador.normalizar(nome))
+			.stream()
+			.map(EquipamentoResponse::de)
+			.toList();
 	}
 
 	@Transactional
