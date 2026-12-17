@@ -1,5 +1,5 @@
 # Credenciais só de desenvolvimento. Para trocar, defina DB_USER, DB_PASSWORD e DB_NAME no ambiente ou num arquivo .env.
-# Se uma porta já estiver em uso na máquina, defina DB_PORT ou BACKEND_PORT do mesmo jeito.
+# Se uma porta já estiver em uso na máquina, defina DB_PORT, BACKEND_PORT ou FRONTEND_PORT do mesmo jeito.
 services:
   db:
     image: postgres:19
@@ -30,6 +30,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      - backend
 
 volumes:
   dados-db:
