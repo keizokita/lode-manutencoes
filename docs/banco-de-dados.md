@@ -4,10 +4,8 @@ Para quem vai avaliar: como os dados são guardados e como abrir o banco.
 
 ![Modelo do banco](imagens/modelo-banco.png)
 
-> A imagem mostra a primeira migração. Depois dela, a [V2](../backend/src/main/resources/db/migration/V2__amplia_tipos_de_equipamento.sql) ampliou a lista de tipos de 3 para 8 (D-065). O restante continua igual.
-
 ## O modelo em texto
-Gerado a partir das migrações [V1](../backend/src/main/resources/db/migration/V1__cria_tabela_equipamento.sql) e V2. Há uma única tabela no domínio, sem relacionamentos.
+Gerado a partir das migrações [V1](../backend/src/main/resources/db/migration/V1__cria_tabela_equipamento.sql) e [V2](../backend/src/main/resources/db/migration/V2__amplia_tipos_de_equipamento.sql), que ampliou a lista de tipos de 3 para 8 (D-065). Há uma única tabela no domínio, sem relacionamentos.
 
 ```mermaid
 erDiagram
