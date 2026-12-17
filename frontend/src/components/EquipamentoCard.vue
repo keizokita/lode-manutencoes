@@ -50,7 +50,13 @@ function escolherStatus(evento: Event) {
         @change="escolherStatus"
       >
         <option value="" selected disabled>Alterar status</option>
-        <option v-for="status in outrosStatus" :key="status" :value="status">
+        <option
+          v-for="status in outrosStatus"
+          :key="status"
+          :value="status"
+          class="opcao-status"
+          :style="{ '--cor-do-status': CORES_STATUS[status].faixa }"
+        >
           {{ ROTULOS_STATUS[status] }}
         </option>
       </select>

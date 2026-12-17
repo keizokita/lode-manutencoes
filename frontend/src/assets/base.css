@@ -143,3 +143,107 @@ p {
     translate: 0 32px;
   }
 }
+
+/* Listas de opções: <select> nativo estilizado. Sem suporte no navegador, aparece a lista padrão (D-068). */
+@supports (appearance: base-select) {
+  select.campo,
+  select.campo::picker(select) {
+    appearance: base-select;
+  }
+
+  select.campo {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color var(--duracao-rapida) var(--curva);
+  }
+
+  select.campo:hover {
+    border-color: var(--cor-primaria);
+  }
+
+  select.campo::picker-icon {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    border: solid var(--cor-primaria);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -2px;
+    transition: var(--duracao-media) var(--curva);
+    transition-property: rotate, translate;
+  }
+
+  select.campo:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 2px;
+  }
+
+  /* O recorte abre de cima para baixo; a folga de 32px deixa a sombra aparecer */
+  select.campo::picker(select) {
+    margin-block: var(--espaco-1);
+    padding: var(--espaco-1);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra-card-destaque);
+    opacity: 0;
+    translate: 0 -8px;
+    clip-path: inset(-32px -32px 100% -32px);
+    transition: var(--duracao-media) var(--curva);
+    transition-property: opacity, translate, clip-path, display, overlay;
+    transition-behavior: allow-discrete;
+  }
+
+  select.campo:open::picker(select) {
+    opacity: 1;
+    translate: 0;
+    clip-path: inset(-32px);
+  }
+
+  @starting-style {
+    select.campo:open::picker(select) {
+      opacity: 0;
+      translate: 0 -8px;
+      clip-path: inset(-32px -32px 100% -32px);
+    }
+  }
+
+  select.campo option {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    border-radius: var(--raio-botao);
+    cursor: pointer;
+    transition: background-color var(--duracao-rapida) var(--curva);
+  }
+
+  select.campo option:hover,
+  select.campo option:focus-visible {
+    background: var(--cor-fundo);
+  }
+
+  select.campo option:checked {
+    color: var(--cor-primaria);
+  }
+
+  /* "Selecione" e "Alterar status" são só o texto do campo fechado */
+  select.campo option:disabled {
+    display: none;
+  }
+
+  select.campo option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .opcao-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cor-do-status);
+  }
+}
