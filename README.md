@@ -154,7 +154,7 @@ Abra http://localhost:5173:
 cd backend
 ./mvnw test
 ```
-**Esperado:** `Tests run: 47, Failures: 0, Errors: 0`. Precisa do Java 27. Os testes de API usam um PostgreSQL temporário no Docker; sem Docker, só eles são pulados.
+**Esperado:** `Tests run: 56, Failures: 0, Errors: 0`. Precisa do Java 27. Os testes de API usam um PostgreSQL temporário no Docker; sem Docker, só eles são pulados.
 
 ## Evoluções futuras
 - Ordens de serviço ligadas aos equipamentos.
