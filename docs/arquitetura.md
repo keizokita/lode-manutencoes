@@ -74,7 +74,8 @@ backend/
     │   │   └── shared/error/     TratadorGlobalDeErros, ErroResponse
     │   └── resources/
     │       ├── application.yml
-    │       └── db/migration/     V1__cria_tabela_equipamento.sql
+    │       └── db/migration/     V1__cria_tabela_equipamento.sql,
+    │                             V2__amplia_tipos_de_equipamento.sql
     └── test/java/br/com/lode/manutencoes/equipamento/
         ├── domain/               testes da entidade (T-01, T-02, T-04, T-05, T-08, T-09)
         ├── service/              testes do service com Mockito (T-03, T-06, T-07)
@@ -89,13 +90,16 @@ frontend/
 ├── nginx.conf                  serve a tela e encaminha /api para o back-end
 ├── vite.config.ts              proxy /api em desenvolvimento
 ├── package.json
+├── public/favicon.svg          ícone da aba (SPEC-06, RF-35)
 └── src/
     ├── main.ts
     ├── App.vue                 tela única
     ├── assets/tokens.css       cores, fontes, espaçamentos da SPEC-06
+    ├── assets/base.css         estilos comuns: botões, campos, listas de opções
     ├── assets/marca/           logotipos oficiais da LODE (SPEC-06, RF-32)
     ├── components/             EquipamentoCard, EquipamentoForm, FiltroNome, FiltroStatus,
-    │                           SeletorSituacao, CampoData, ConfirmacaoDialog, Mensagem
+    │                           SeletorSituacao, CampoData, Janela, ConfirmacaoDialog, Mensagem,
+    │                           Cabecalho, EstadoVazio, IndicadorCarregamento
     ├── composables/            useEquipamentos.ts
     ├── services/               api.ts (instância axios + interceptor de erros)
     ├── types/                  equipamento.ts (tipos espelhando a SPEC-02)
