@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,6 +38,13 @@ public class EquipamentoController {
 			@RequestParam(defaultValue = "true") @Pattern(regexp = "true|false") String ativo,
 			@RequestParam(defaultValue = "") String nome) {
 		return service.listar(Boolean.parseBoolean(ativo), nome);
+	}
+
+	@GetMapping("/{id}")
+	@Operation(summary = "RF-02 — Buscar equipamento por id",
+			description = "Devolve o equipamento ativo ou desativado. Erros: 404.")
+	public EquipamentoResponse buscarPorId(@PathVariable Long id) {
+		return service.buscarPorId(id);
 	}
 
 	@PostMapping

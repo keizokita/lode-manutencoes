@@ -6,6 +6,7 @@ import br.com.lode.manutencoes.equipamento.domain.Equipamento;
 import br.com.lode.manutencoes.equipamento.domain.NomeNormalizador;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
+import br.com.lode.manutencoes.equipamento.exception.EquipamentoNaoEncontradoException;
 import br.com.lode.manutencoes.equipamento.exception.NomeEmUsoException;
 import br.com.lode.manutencoes.equipamento.repository.EquipamentoRepository;
 import org.springframework.stereotype.Service;
@@ -31,6 +32,11 @@ public class EquipamentoService {
 			.toList();
 	}
 
+	@Transactional(readOnly = true)
+	public EquipamentoResponse buscarPorId(Long id) {
+		return EquipamentoResponse.de(buscar(id));
+	}
+
 	@Transactional
 	public EquipamentoResponse cadastrar(EquipamentoCadastroRequest request) {
 		Equipamento equipamento = new Equipamento(request.nome(), request.tipo(), request.dataInstalacao(),
@@ -39,6 +45,10 @@ public class EquipamentoService {
 			throw new NomeEmUsoException();
 		}
 		return EquipamentoResponse.de(repository.save(equipamento));
+	}
+
+	private Equipamento buscar(Long id) {
+		return repository.findById(id).orElseThrow(EquipamentoNaoEncontradoException::new);
 	}
 
 }
