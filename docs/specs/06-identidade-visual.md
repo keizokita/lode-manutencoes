@@ -1,6 +1,6 @@
 # SPEC-06 — Identidade visual (baseada na LODE)
 
-**Status:** Aprovada · **Versão:** 1.0 · **Data:** 17/12/2026
+**Status:** Aprovada · **Versão:** 1.1 · **Data:** 17/12/2026
 **Origem:** pedido do usuário (D-044)
 **Ordem:** 7ª · **Depende de:** SPEC-03 · **Vale para:** a Fase 5 (front-end). Tecnicamente, entra só em `src/assets/tokens.css` e nos estilos dos componentes (ADR-0011)
 
@@ -49,11 +49,11 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
   Altura no cabeçalho: 56 px, mantendo a proporção (o site usa 72 a 90 px). Texto alternativo: "LODE — We Love Code". O agente baixa os arquivos dessas URLs; se não conseguir, **para e pede os arquivos ao usuário**. Nunca desenha um logotipo no lugar.
 - **RF-25 — Área de trabalho clara.** Abaixo do cabeçalho, fundo lavanda bem claro, com os cards brancos (PA-21).
 - **RF-26 — Cores de status harmonizadas.** Mantêm o significado da SPEC-03 (verde, âmbar, vermelho; cinza para desativado), ajustadas para combinar com o roxo e atingir contraste AA. O ciano **não** é usado em status, para não ser confundido com "Operacional".
-- **RF-27 — Selo no estilo LODE.** O estilo de pílula com maiúsculas espaçadas é usado nos rótulos de seção (ex.: "EQUIPAMENTOS") e no selo "Desativado". O slogan da empresa não é copiado (PA-19).
+- **RF-27 — Selo no estilo LODE.** O estilo de pílula com maiúsculas espaçadas é usado no selo "Desativado" (D-063). O slogan da empresa não é copiado (PA-19).
 - **RF-28 — Carregamento no conceito da marca.** O indicador de carregamento é um arco ciano incompleto girando (como um "loading"), inspirado nas letras do logotipo. Vale para a primeira carga e para a busca (ADR-0010). Quem prefere menos movimento (`prefers-reduced-motion`) vê o arco parado e o texto "Carregando…".
 - **RF-29 — Linhas paralelas como decoração.** O cabeçalho tem, ao fundo e à direita, um desenho de 2 a 3 arcos paralelos finos em ciano e limão, com baixa opacidade, no estilo dos posts. É só decoração: não leva texto e é ignorado por leitores de tela.
 - **RF-30 — Estados vazios no estilo "hello".** As telas vazias ("Nenhum equipamento cadastrado", "Nenhum equipamento desativado", filtro sem resultado) mostram uma palavra curta, enorme, em minúsculas e roxo (ex.: "opa"), com um ponto de exclamação limão, e embaixo a mensagem da SPEC-03 e o botão, quando houver.
-- **RF-31 — Título da tela em minúsculas.** O título da área de trabalho ("equipamentos") segue o estilo dos posts: Montserrat 700, minúsculas, roxo.
+- **RF-31 — Título da tela.** O título da área de trabalho é "Equipamentos", em Montserrat 700, roxo (D-063).
 - **RNF-03 — Contraste.** Todo texto atinge contraste mínimo de 4,5:1 (WCAG AA). O ciano nunca é cor de texto sobre fundo branco (contraste 1,6:1).
 - **RNF-04 — Uma fonte de verdade.** Nenhum componente usa cor, fonte, raio ou sombra fora dos tokens.
 
@@ -62,7 +62,7 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 |---|---|---|---|
 | `--cor-primaria` | `#820AD1` | cabeçalho, botão principal, foco, seletor ativo | branco sobre ele: 7,2:1 |
 | `--cor-primaria-escura` | `#5E0799` | botão principal ao passar o mouse | branco sobre ele: 10,7:1 |
-| `--cor-secundaria` | `#02E3E5` | bordas de botão no cabeçalho, selo de seção, detalhes `< / >` | roxo sobre ele: 4,5:1 |
+| `--cor-secundaria` | `#02E3E5` | bordas de botão no cabeçalho, detalhes `< / >` | roxo sobre ele: 4,5:1 |
 | `--cor-acento` | `#D8E018` | exclamação dos estados vazios, linhas decorativas (nunca texto pequeno) | — |
 | `--cor-fundo` | `#F6F3FA` | área de trabalho | — |
 | `--cor-superficie` | `#FFFFFF` | cards, janelas, campos | — |
@@ -77,7 +77,7 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 | `--fonte-texto` | `"Open Sans", sans-serif` | textos e campos | — |
 | `--raio-botao` | `8px` | botões e campos (igual ao site) | — |
 | `--raio-card` | `12px` | cards e janelas | — |
-| `--raio-pilula` | `16px` | selos de status e de seção (igual ao site) | — |
+| `--raio-pilula` | `16px` | selos de status e selo "Desativado" (igual ao site) | — |
 | `--sombra-card` | `0 2px 8px rgba(130, 10, 209, 0.08)` | cards | — |
 | `--espaco-1` a `--espaco-6` | `4, 8, 12, 16, 24, 32 px` | espaçamentos | — |
 
@@ -98,7 +98,6 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 | Indicador de carregamento | arco ciano de 3/4 de volta, espessura 4 px, 32 px na carga inicial e 16 px dentro do campo de busca; gira em 1 s |
 | Estado vazio | palavra em Montserrat 700, 64 px, minúsculas, `--cor-primaria`, com "!" em `--cor-acento`; mensagem em Open Sans abaixo |
 | Decoração do cabeçalho | 3 arcos concêntricos de 2 px em `--cor-secundaria` e `--cor-acento`, opacidade 0,35, cortados pela borda direita da faixa roxa |
-| Rótulo de seção | pílula `--cor-secundaria` com texto `--cor-primaria`, Montserrat 600 12 px, maiúsculas, espaçamento 3,2 px (estilo do selo do site) |
 
 ## Critérios de aceite
 - **CA-06.1** — Dada a tela aberta, quando vista, então o cabeçalho é roxo `#820AD1` com o logotipo oficial da LODE sem alterações, e os títulos usam Montserrat.
@@ -127,3 +126,4 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 - 17/12/2026 — Rascunho criado a partir da análise do site da LODE (D-044).
 - 17/12/2026 — v0.2: referências do Instagram incorporadas (RF-28 a RF-31); PA-19 a PA-23 aprovadas (D-050 a D-054); PA-18 em esclarecimento.
 - 17/12/2026 — v1.0: aprovada. RF-28 a RF-31 aprovados (D-055); logotipo oficial da LODE no cabeçalho (D-056, RF-32).
+- 17/12/2026 — v1.1: rótulo de seção retirado e título "Equipamentos" com inicial maiúscula (RF-27, RF-31, D-063).

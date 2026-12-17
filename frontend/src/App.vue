@@ -45,8 +45,7 @@ const emExclusao = ref<Equipamento | null>(null)
   </Cabecalho>
 
   <main class="area">
-    <p class="selo selo--lode rotulo" aria-hidden="true">equipamentos</p>
-    <h1 class="titulo">equipamentos</h1>
+    <h1 class="titulo">Equipamentos</h1>
 
     <div class="filtros">
       <FiltroNome v-model="nome" :buscando="buscando && !carregando" />
@@ -126,12 +125,6 @@ const emExclusao = ref<Equipamento | null>(null)
   max-width: 1200px;
   margin: 0 auto;
   padding: var(--espaco-6) var(--espaco-5);
-}
-
-.rotulo {
-  margin-bottom: var(--espaco-2);
-  background: var(--cor-secundaria);
-  color: var(--cor-primaria);
 }
 
 .titulo {
