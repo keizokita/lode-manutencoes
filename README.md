@@ -72,6 +72,31 @@ Precisa de Java 27, Node.js 26 e PostgreSQL 19.
 
 Para usar outro banco, defina `DB_URL`, `DB_USER` e `DB_PASSWORD` antes do passo 2. Também dá para subir só o banco no Docker, com `docker compose up db`, e pular o passo 1.
 
+## Testes unitários com JUnit (Atividade 3)
+A atividade pede dois testes. Eles chamam a entidade `Equipamento` direto, sem subir o Spring nem o banco:
+
+| O que a atividade pede | Teste | Cenários |
+|---|---|---|
+| Não cadastrar equipamento sem nome | [`EquipamentoCadastroTest`](backend/src/test/java/br/com/lode/manutencoes/equipamento/domain/EquipamentoCadastroTest.java) (T-01) | nome nulo, vazio e só com espaços |
+| Alteração de status funciona | [`EquipamentoStatusTest`](backend/src/test/java/br/com/lode/manutencoes/equipamento/domain/EquipamentoStatusTest.java) (T-02) | troca válida, mesmo status, status nulo e valor fora da lista |
+
+**Com Java 27:**
+```bash
+cd backend
+./mvnw test -Dtest='EquipamentoCadastroTest,EquipamentoStatusTest'
+```
+
+**Só com Docker**, a partir da raiz do projeto:
+```bash
+docker run --rm -v "$PWD/backend":/projeto:ro eclipse-temurin:27-jdk \
+  sh -c "cp -r /projeto /tmp/app && cd /tmp/app && ./mvnw test -Dtest='EquipamentoCadastroTest,EquipamentoStatusTest'"
+```
+**Esperado:** `Tests run: 7, Failures: 0, Errors: 0` e `BUILD SUCCESS`.
+
+**Para ver um teste proteger a regra:** em [`Equipamento.java`](backend/src/main/java/br/com/lode/manutencoes/equipamento/domain/Equipamento.java), apague o `if (novoStatus == status)` com o seu bloco e rode de novo. O T-02 falha no cenário do mesmo status. Para desfazer, use `git restore backend/src/main` na raiz do projeto.
+
+Há outros testes além dos dois pedidos. Para rodar todos, veja o [passo 9](#9-rodar-os-testes).
+
 ## Como testar em 5 minutos
 Cada passo pode ser feito no Swagger UI ou no terminal, com `curl`. Os exemplos supõem o banco vazio, em que o primeiro equipamento recebe o id 1.
 
