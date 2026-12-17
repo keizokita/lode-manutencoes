@@ -68,6 +68,13 @@ public class EquipamentoService {
 		return EquipamentoResponse.de(repository.save(equipamento));
 	}
 
+	@Transactional
+	public void desativar(Long id) {
+		Equipamento equipamento = buscar(id);
+		equipamento.desativar();
+		repository.save(equipamento);
+	}
+
 	private Equipamento buscar(Long id) {
 		return repository.findById(id).orElseThrow(EquipamentoNaoEncontradoException::new);
 	}
