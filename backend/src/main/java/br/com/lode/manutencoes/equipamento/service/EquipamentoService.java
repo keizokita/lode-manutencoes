@@ -5,6 +5,7 @@ import java.util.List;
 import br.com.lode.manutencoes.equipamento.domain.Equipamento;
 import br.com.lode.manutencoes.equipamento.domain.NomeNormalizador;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
+import br.com.lode.manutencoes.equipamento.dto.EquipamentoEdicaoRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
 import br.com.lode.manutencoes.equipamento.exception.EquipamentoNaoEncontradoException;
 import br.com.lode.manutencoes.equipamento.exception.NomeEmUsoException;
@@ -44,6 +45,18 @@ public class EquipamentoService {
 		if (repository.existsByNomeNormalizadoAndAtivoTrue(equipamento.getNomeNormalizado())) {
 			throw new NomeEmUsoException();
 		}
+		return EquipamentoResponse.de(repository.save(equipamento));
+	}
+
+	/** Num desativado, a entidade recusa a edição (RN-09) antes de qualquer conflito de nome. */
+	@Transactional
+	public EquipamentoResponse editar(Long id, EquipamentoEdicaoRequest request) {
+		Equipamento equipamento = buscar(id);
+		if (equipamento.isAtivo() && repository.existsByNomeNormalizadoAndAtivoTrueAndIdNot(
+				NomeNormalizador.normalizar(request.nome()), id)) {
+			throw new NomeEmUsoException();
+		}
+		equipamento.editar(request.nome(), request.tipo(), request.dataInstalacao());
 		return EquipamentoResponse.de(repository.save(equipamento));
 	}
 
