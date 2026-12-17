@@ -2,6 +2,7 @@ import { onMounted, ref, watch } from 'vue'
 
 import * as api from '@/services/api'
 import type { DadosEquipamento, Equipamento, Status } from '@/types/equipamento'
+import { gravarFiltrosNaUrl, lerFiltrosDaUrl } from '@/utils/urlFiltros'
 
 export interface Aviso {
   tipo: 'sucesso' | 'erro'
@@ -21,10 +22,11 @@ export function useEquipamentos() {
 
   const aviso = ref<Aviso | null>(null)
 
-  const ativo = ref(true)
-  const nome = ref('')
+  const iniciais = lerFiltrosDaUrl()
+  const ativo = ref(iniciais.ativo)
+  const nome = ref(iniciais.nome)
   /** Filtros da lista que está na tela, que pode estar atrás do que está sendo digitado. */
-  const filtrosAplicados = ref<api.Filtros>({ ativo: true, nome: '' })
+  const filtrosAplicados = ref(iniciais)
 
   let requisicao: AbortController | undefined
   let pausa: ReturnType<typeof setTimeout> | undefined
@@ -35,6 +37,7 @@ export function useEquipamentos() {
     requisicao?.abort()
     const atual = (requisicao = new AbortController())
     const filtros = { ativo: ativo.value, nome: nome.value.trim() }
+    gravarFiltrosNaUrl(filtros)
     buscando.value = true
     try {
       equipamentos.value = await api.listar(filtros, atual.signal)
