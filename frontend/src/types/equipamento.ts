@@ -1,5 +1,13 @@
 // Espelha a SPEC-02.
-export type Tipo = 'BOMBA' | 'PAINEL' | 'TUBULACAO'
+export type Tipo =
+  | 'BOMBA'
+  | 'PAINEL'
+  | 'TUBULACAO'
+  | 'RESERVATORIO'
+  | 'VALVULA'
+  | 'FILTRO'
+  | 'HIDROMETRO'
+  | 'SENSOR_NIVEL'
 
 export type Status = 'OPERACIONAL' | 'MANUTENCAO_NECESSARIA' | 'CRITICO'
 
