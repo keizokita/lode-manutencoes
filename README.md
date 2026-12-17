@@ -6,8 +6,6 @@
 Teste técnico para Desenvolvedor Júnior (Java + Spring Boot, Vue 3, PostgreSQL).
 Módulo para cadastrar equipamentos, acompanhar o status de cada um (Operacional, Manutenção Necessária, Crítico) e indicar quais precisam de manutenção.
 
-> **Status:** em desenvolvimento. Este README é completado ao final (SPEC-05, Fase 6).
-
 ## Como o projeto foi feito
 Desenvolvimento orientado a especificações (SDD): **spec → arquitetura → código**.
 - Especificações: [`docs/specs/`](docs/specs/README.md)
@@ -18,11 +16,146 @@ Desenvolvimento orientado a especificações (SDD): **spec → arquitetura → c
 ## Stack
 Java 27 · Spring Boot 4.2 · PostgreSQL 19 · Flyway · Vue 3.5 · Vite 8 · TypeScript · Docker Compose
 
+## Principais decisões
+| Decisão | Motivo |
+|---|---|
+| "Excluir" desativa, sem apagar ([D-025 e D-027](docs/registro-de-decisoes.md)) | O registro do equipamento não se perde, e ele pode ser reativado com o status de antes |
+| Nome único só entre ativos, garantido pelo banco ([ADR-0005](docs/adr/0005-unicidade-do-nome-entre-ativos.md)) | Uma bomba nova pode herdar o nome da que foi desativada, e duas requisições simultâneas não criam nomes repetidos |
+| Regras dentro da entidade ([ADR-0004](docs/adr/0004-validacao-em-duas-camadas.md)) | Os testes obrigatórios rodam em milissegundos, sem subir o Spring |
+| Filtros no servidor ([ADR-0010](docs/adr/0010-onde-rodam-os-filtros.md)) | A regra de comparar nomes existe num lugar só |
+
 ## Como rodar
-_A completar na Fase 6 (SPEC-05, RF-16)._
+
+### Com Docker (recomendado)
+Precisa só do Docker com o Compose.
+
+```bash
+docker compose up --build
+```
+
+| O quê | Endereço |
+|---|---|
+| Tela | http://localhost:5173 |
+| Swagger UI | http://localhost:8080/swagger-ui.html |
+| PostgreSQL | `localhost:5432` (banco `manutencoes`, usuário e senha `lode`) |
+
+O back-end leva alguns segundos para responder depois que os contêineres sobem. Se a tela abrir antes disso, use o botão "Tentar novamente".
+
+**Porta em uso?** Crie um arquivo `.env` na raiz com as portas que quiser:
+```
+DB_PORT=5434
+BACKEND_PORT=8082
+FRONTEND_PORT=5174
+```
+
+Para parar: `docker compose down`. Para apagar também os dados: `docker compose down -v`.
+
+### Sem Docker
+Precisa de Java 27, Node.js 26 e PostgreSQL 19.
+
+1. Crie o usuário e o banco no PostgreSQL:
+   ```sql
+   CREATE USER lode WITH PASSWORD 'lode';
+   CREATE DATABASE manutencoes OWNER lode;
+   ```
+2. Suba o back-end. O Flyway cria as tabelas:
+   ```bash
+   cd backend
+   ./mvnw spring-boot:run
+   ```
+3. Em outro terminal, suba o front-end e abra http://localhost:5173:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+Para usar outro banco, defina `DB_URL`, `DB_USER` e `DB_PASSWORD` antes do passo 2. Também dá para subir só o banco no Docker, com `docker compose up db`, e pular o passo 1.
 
 ## Como testar em 5 minutos
-_A completar na Fase 6 (SPEC-05, RF-20)._
+Cada passo pode ser feito no Swagger UI ou no terminal, com `curl`. Os exemplos supõem o banco vazio, em que o primeiro equipamento recebe o id 1.
+
+### 1. Subir tudo
+```bash
+docker compose up --build -d
+```
+**Esperado:** a tela abre em http://localhost:5173 com "Nenhum equipamento cadastrado", e o Swagger UI abre em http://localhost:8080/swagger-ui.html com as sete operações.
+
+### 2. Cadastrar um equipamento (RF-03)
+No Swagger UI, abra `POST /api/equipamentos`, clique em "Try it out" e envie:
+```json
+{
+  "nome": "Bomba submersa poço 3",
+  "tipo": "BOMBA",
+  "dataInstalacao": "2024-03-15",
+  "status": "OPERACIONAL"
+}
+```
+```bash
+curl -i -X POST http://localhost:8080/api/equipamentos \
+  -H 'Content-Type: application/json' \
+  -d '{"nome": "Bomba submersa poço 3", "tipo": "BOMBA", "dataInstalacao": "2024-03-15", "status": "OPERACIONAL"}'
+```
+**Esperado:** `201`, com `"id": 1` e `"ativo": true`.
+
+### 3. Listar (RF-01) e buscar por id (RF-02)
+```bash
+curl -i 'http://localhost:8080/api/equipamentos?nome=POCO'
+curl -i http://localhost:8080/api/equipamentos/1
+```
+**Esperado:** `200` nas duas. A lista encontra "poço" mesmo com maiúsculas e sem acento.
+
+### 4. Alterar o status (RF-05)
+Envie o mesmo comando duas vezes:
+```bash
+curl -i -X PATCH http://localhost:8080/api/equipamentos/1/status \
+  -H 'Content-Type: application/json' \
+  -d '{"status": "CRITICO"}'
+curl -i -X PATCH http://localhost:8080/api/equipamentos/1/status \
+  -H 'Content-Type: application/json' \
+  -d '{"status": "CRITICO"}'
+```
+**Esperado:** `200` na primeira, com `"status": "CRITICO"`. Na segunda, `422` com "O equipamento já está com este status".
+
+### 5. Tentar cadastrar sem nome
+```bash
+curl -i -X POST http://localhost:8080/api/equipamentos \
+  -H 'Content-Type: application/json' \
+  -d '{"nome": "", "tipo": "BOMBA", "dataInstalacao": "2024-03-15"}'
+```
+**Esperado:** `400`, e a lista `campos` traz `nome` com "O nome é obrigatório".
+
+### 6. Tentar repetir um nome
+```bash
+curl -i -X POST http://localhost:8080/api/equipamentos \
+  -H 'Content-Type: application/json' \
+  -d '{"nome": "BOMBA SUBMERSA POCO 3", "tipo": "BOMBA", "dataInstalacao": "2024-03-15"}'
+```
+**Esperado:** `409` com "Já existe um equipamento ativo com este nome", porque a comparação ignora maiúsculas e acentos.
+
+### 7. Desativar (RF-06), ver os desativados e reativar (RF-17)
+```bash
+curl -i -X DELETE http://localhost:8080/api/equipamentos/1
+curl -i 'http://localhost:8080/api/equipamentos?ativo=false'
+curl -i -X PATCH http://localhost:8080/api/equipamentos/1/reativar
+```
+**Esperado:** `204` sem corpo; depois `200` com o equipamento e `"ativo": false`; por fim `200` com `"ativo": true` e o status `CRITICO` de antes.
+
+### 8. Conferir a tela
+Abra http://localhost:5173:
+1. O card da bomba aparece com a faixa e o selo em vermelho e o texto "Crítico".
+2. Em "Alterar status", escolha "Operacional". **Esperado:** o card fica verde sem recarregar a página.
+3. Em "Novo equipamento", cadastre um "Painel solar" do tipo Painel. Depois digite `bom` na busca. **Esperado:** só a bomba continua visível.
+4. Apague a busca, clique em "Excluir" no painel e confirme. **Esperado:** ele sai da lista.
+5. Clique em "Desativados". **Esperado:** o painel aparece em cinza, só com a ação "Reativar".
+
+### 9. Rodar os testes
+```bash
+cd backend
+./mvnw test
+```
+**Esperado:** `Tests run: 47, Failures: 0, Errors: 0`. Precisa do Java 27. Os testes de API usam um PostgreSQL temporário no Docker; sem Docker, só eles são pulados.
 
 ## Evoluções futuras
-_A completar na Fase 6 (ex.: ordens de serviço, busca indexada com `pg_trgm`)._
+- Ordens de serviço ligadas aos equipamentos.
+- Busca por nome indexada com `pg_trgm`, para listas muito grandes.
