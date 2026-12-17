@@ -127,7 +127,8 @@ const emExclusao = ref<Equipamento | null>(null)
 }
 
 .botao--cabecalho:hover {
-  background: var(--cor-primaria-escura);
+  background: var(--cor-secundaria);
+  color: var(--cor-primaria);
 }
 
 .botao--cabecalho:focus-visible {

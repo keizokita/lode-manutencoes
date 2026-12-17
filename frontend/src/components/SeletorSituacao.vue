@@ -28,6 +28,12 @@ const opcoes = [
   display: flex;
 }
 
+/* Os dois botões são colados, então não se deslocam */
+.seletor .botao:hover:enabled {
+  box-shadow: none;
+  translate: 0;
+}
+
 .botao:first-child {
   border-top-right-radius: 0;
   border-bottom-right-radius: 0;

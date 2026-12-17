@@ -35,9 +35,27 @@ p {
   color: var(--cor-superficie);
   font: 600 14px/1.4 var(--fonte-titulo);
   cursor: pointer;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
+  transition: var(--duracao-rapida) var(--curva);
+  transition-property: background-color, border-color, color, box-shadow, translate, scale;
+}
+
+/* Mesmo movimento em todos os botões do projeto (RF-34) */
+.botao:hover:enabled {
+  box-shadow: var(--sombra-card-destaque);
+  translate: 0 -2px;
+}
+
+.botao:active:enabled {
+  translate: 0;
+  scale: 0.96;
+}
+
+.botao svg {
+  transition: scale var(--duracao-rapida) var(--curva);
+}
+
+.botao:hover:enabled svg {
+  scale: 1.2;
 }
 
 .botao:hover {
@@ -57,7 +75,8 @@ p {
 
 .botao--secundario:hover {
   border-color: var(--cor-primaria);
-  background: var(--cor-fundo);
+  background: var(--cor-primaria);
+  color: var(--cor-superficie);
 }
 
 .botao--perigo {
@@ -68,7 +87,8 @@ p {
 
 .botao--perigo:hover {
   border-color: var(--status-critico);
-  background: var(--status-critico-fundo);
+  background: var(--status-critico);
+  color: var(--cor-superficie);
 }
 
 .botao--perigo-cheio,
