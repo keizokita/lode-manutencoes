@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { ref } from 'vue'
 
 import Cabecalho from '@/components/Cabecalho.vue'
+import ConfirmacaoDialog from '@/components/ConfirmacaoDialog.vue'
 import EquipamentoCard from '@/components/EquipamentoCard.vue'
 import EquipamentoForm from '@/components/EquipamentoForm.vue'
 import EstadoVazio from '@/components/EstadoVazio.vue'
@@ -25,10 +26,12 @@ const {
   cadastrar,
   editar,
   alterarStatus,
+  desativar,
 } = useEquipamentos()
 
 const cadastrando = ref(false)
 const emEdicao = ref<Equipamento | null>(null)
+const emExclusao = ref<Equipamento | null>(null)
 </script>
 
 <template>
@@ -68,6 +71,7 @@ const emEdicao = ref<Equipamento | null>(null)
         <EquipamentoCard
           :equipamento="equipamento"
           @editar="emEdicao = equipamento"
+          @excluir="emExclusao = equipamento"
           @alterar-status="(status) => alterarStatus(equipamento.id, status)"
         />
       </li>
@@ -80,6 +84,14 @@ const emEdicao = ref<Equipamento | null>(null)
     :equipamento="emEdicao"
     :salvar="(dados) => editar(emEdicao!.id, dados)"
     @fechar="emEdicao = null"
+  />
+  <ConfirmacaoDialog
+    v-if="emExclusao"
+    :titulo="emExclusao.nome"
+    texto="Desativar este equipamento? Ele sairá da lista de ativos e poderá ser reativado depois."
+    acao="Excluir"
+    @confirmar="desativar(emExclusao.id)"
+    @fechar="emExclusao = null"
   />
   <Mensagem v-model="aviso" />
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { faPen } from '@fortawesome/free-solid-svg-icons'
+import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 
@@ -8,7 +8,7 @@ import type { Equipamento, Status } from '@/types/equipamento'
 import { formatarData } from '@/utils/formatarData'
 
 const props = defineProps<{ equipamento: Equipamento }>()
-const emit = defineEmits<{ editar: []; alterarStatus: [status: Status] }>()
+const emit = defineEmits<{ editar: []; excluir: []; alterarStatus: [status: Status] }>()
 
 const cores = computed(() => CORES_STATUS[props.equipamento.status])
 
@@ -44,6 +44,9 @@ function escolherStatus(evento: Event) {
     <div class="acoes">
       <button type="button" class="botao botao--secundario" @click="emit('editar')">
         <FontAwesomeIcon :icon="faPen" /> Editar
+      </button>
+      <button type="button" class="botao botao--perigo" @click="emit('excluir')">
+        <FontAwesomeIcon :icon="faTrash" /> Excluir
       </button>
     </div>
   </article>
