@@ -50,7 +50,13 @@ function escolherStatus(evento: Event) {
         @change="escolherStatus"
       >
         <option value="" selected disabled>Alterar status</option>
-        <option v-for="status in outrosStatus" :key="status" :value="status">
+        <option
+          v-for="status in outrosStatus"
+          :key="status"
+          :value="status"
+          class="opcao-status"
+          :style="{ '--cor-do-status': CORES_STATUS[status].faixa }"
+        >
           {{ ROTULOS_STATUS[status] }}
         </option>
       </select>
@@ -72,11 +78,19 @@ function escolherStatus(evento: Event) {
   flex-direction: column;
   gap: var(--espaco-2);
   height: 100%;
-  padding: var(--espaco-4);
+  padding: var(--espaco-5);
+  border: 1px solid var(--cor-borda);
   border-left: 4px solid v-bind('cores.faixa');
   border-radius: var(--raio-card);
   background: var(--cor-superficie);
   box-shadow: var(--sombra-card);
+  transition: var(--duracao-media) var(--curva);
+  transition-property: box-shadow, translate;
+}
+
+.card:hover {
+  box-shadow: var(--sombra-card-destaque);
+  translate: 0 -2px;
 }
 
 .card--desativado {

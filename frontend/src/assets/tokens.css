@@ -29,10 +29,28 @@
 
   --sombra-card: 0 2px 8px rgba(130, 10, 209, 0.08);
 
+  --sombra-card-destaque: 0 8px 24px rgba(130, 10, 209, 0.16);
+
+  --duracao-rapida: 150ms;
+  --duracao-media: 250ms;
+  --duracao-lenta: 450ms;
+  --atraso-cascata: 70ms;
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   --espaco-1: 4px;
   --espaco-2: 8px;
   --espaco-3: 12px;
   --espaco-4: 16px;
   --espaco-5: 24px;
   --espaco-6: 32px;
+}
+
+/* Quem prefere menos movimento vê tudo pronto na hora (RF-34) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracao-rapida: 0ms;
+    --duracao-media: 0ms;
+    --duracao-lenta: 0ms;
+    --atraso-cascata: 0ms;
+  }
 }

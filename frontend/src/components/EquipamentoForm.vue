@@ -2,7 +2,7 @@
 import { nextTick, reactive, ref, useTemplateRef } from 'vue'
 
 import Janela from '@/components/Janela.vue'
-import { ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
+import { CORES_STATUS, ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
 import { ErroApi } from '@/services/api'
 import type { DadosEquipamento, Equipamento } from '@/types/equipamento'
 
@@ -96,7 +96,13 @@ const acessibilidade = (campo: string) => ({
       <div v-if="!equipamento">
         <label for="status">Status</label>
         <select id="status" v-model="dados.status" class="campo" v-bind="acessibilidade('status')">
-          <option v-for="(rotulo, status) in ROTULOS_STATUS" :key="status" :value="status">
+          <option
+            v-for="(rotulo, status) in ROTULOS_STATUS"
+            :key="status"
+            :value="status"
+            class="opcao-status"
+            :style="{ '--cor-do-status': CORES_STATUS[status].faixa }"
+          >
             {{ rotulo }}
           </option>
         </select>

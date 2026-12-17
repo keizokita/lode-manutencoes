@@ -16,6 +16,7 @@ import SeletorSituacao from '@/components/SeletorSituacao.vue'
 import { ROTULOS_STATUS } from '@/constants/rotulos'
 import { useEquipamentos } from '@/composables/useEquipamentos'
 import type { Equipamento } from '@/types/equipamento'
+import { vSurgir } from '@/utils/surgir'
 
 const {
   equipamentos,
@@ -89,7 +90,7 @@ const emExclusao = ref<Equipamento | null>(null)
     </EstadoVazio>
 
     <ul v-else class="lista">
-      <li v-for="equipamento in equipamentos" :key="equipamento.id">
+      <li v-for="equipamento in equipamentos" :key="equipamento.id" v-surgir>
         <EquipamentoCard
           :equipamento="equipamento"
           @editar="emEdicao = equipamento"
@@ -127,7 +128,8 @@ const emExclusao = ref<Equipamento | null>(null)
 }
 
 .botao--cabecalho:hover {
-  background: var(--cor-primaria-escura);
+  background: var(--cor-secundaria);
+  color: var(--cor-primaria);
 }
 
 .botao--cabecalho:focus-visible {
@@ -165,7 +167,7 @@ const emExclusao = ref<Equipamento | null>(null)
 .lista {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: var(--espaco-4);
+  gap: var(--espaco-6);
   margin: 0;
   padding: 0;
   list-style: none;

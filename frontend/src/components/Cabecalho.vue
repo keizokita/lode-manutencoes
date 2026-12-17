@@ -12,7 +12,7 @@ import logotipo from '@/assets/marca/logo-lode-fundo-roxo.png'
     <div class="marca">
       <img :src="logotipo" alt="LODE — We Love Code" class="logotipo" />
       <span class="divisor" aria-hidden="true"></span>
-      <span class="nome">manutenções</span>
+      <span class="nome">MANUTENÇÕES</span>
     </div>
     <slot />
   </header>

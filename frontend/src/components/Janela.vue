@@ -8,12 +8,19 @@ const emit = defineEmits<{ fechar: [] }>()
 const janela = useTemplateRef('janela')
 const fechar = () => janela.value?.close()
 
+// Só avisa que fechou depois da animação de saída; antes disso, a janela sumiria de repente.
+async function aoFechar() {
+  const animacoes = janela.value?.getAnimations({ subtree: true }) ?? []
+  await Promise.allSettled(animacoes.map((animacao) => animacao.finished))
+  emit('fechar')
+}
+
 onMounted(() => janela.value?.showModal())
 defineExpose({ fechar })
 </script>
 
 <template>
-  <dialog ref="janela" class="janela" aria-labelledby="titulo-janela" @close="emit('fechar')">
+  <dialog ref="janela" class="janela" aria-labelledby="titulo-janela" @close="aoFechar">
     <h2 id="titulo-janela" class="titulo">{{ titulo }}</h2>
     <slot :fechar="fechar" />
   </dialog>
@@ -29,9 +36,43 @@ defineExpose({ fechar })
   color: var(--cor-texto);
 }
 
+.janela,
+.janela::backdrop {
+  opacity: 0;
+  transition: var(--duracao-media) var(--curva);
+  transition-property: opacity, translate, scale, display, overlay;
+  transition-behavior: allow-discrete;
+}
+
+.janela {
+  translate: 0 24px;
+  scale: 0.97;
+}
+
 .janela::backdrop {
   background: var(--cor-texto);
+}
+
+.janela[open] {
+  opacity: 1;
+  translate: 0;
+  scale: 1;
+}
+
+.janela[open]::backdrop {
   opacity: 0.5;
+}
+
+@starting-style {
+  .janela[open] {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.97;
+  }
+
+  .janela[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .titulo {
