@@ -21,9 +21,10 @@ export function useEquipamentos() {
 
   const aviso = ref<Aviso | null>(null)
 
+  const ativo = ref(true)
   const nome = ref('')
-  /** Termo da lista que está na tela, que pode estar atrás do que está sendo digitado. */
-  const nomeAplicado = ref('')
+  /** Filtros da lista que está na tela, que pode estar atrás do que está sendo digitado. */
+  const filtrosAplicados = ref<api.Filtros>({ ativo: true, nome: '' })
 
   let requisicao: AbortController | undefined
   let pausa: ReturnType<typeof setTimeout> | undefined
@@ -33,11 +34,11 @@ export function useEquipamentos() {
     clearTimeout(pausa)
     requisicao?.abort()
     const atual = (requisicao = new AbortController())
-    const termo = nome.value.trim()
+    const filtros = { ativo: ativo.value, nome: nome.value.trim() }
     buscando.value = true
     try {
-      equipamentos.value = await api.listar(termo, atual.signal)
-      nomeAplicado.value = termo
+      equipamentos.value = await api.listar(filtros, atual.signal)
+      filtrosAplicados.value = filtros
       erroAoCarregar.value = false
     } catch {
       if (!atual.signal.aborted) erroAoCarregar.value = true
@@ -58,6 +59,8 @@ export function useEquipamentos() {
     clearTimeout(pausa)
     pausa = setTimeout(buscar, PAUSA_DE_DIGITACAO)
   })
+
+  watch(ativo, buscar)
 
   /** Executa a operação na API, avisa o usuário e atualiza a lista sem recarregar a página. */
   async function executar(operacao: Promise<unknown>, sucesso: string) {
@@ -95,8 +98,9 @@ export function useEquipamentos() {
     buscando,
     erroAoCarregar,
     aviso,
+    ativo,
     nome,
-    nomeAplicado,
+    filtrosAplicados,
     carregar,
     cadastrar,
     editar,

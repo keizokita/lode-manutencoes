@@ -26,8 +26,13 @@ http.interceptors.response.use(undefined, (erro) => {
   throw new ErroApi(corpo.mensagem, corpo.status, Object.fromEntries(campos))
 })
 
-export async function listar(nome: string, signal: AbortSignal): Promise<Equipamento[]> {
-  return (await http.get<Equipamento[]>('', { params: { nome: nome || undefined }, signal })).data
+export interface Filtros {
+  ativo: boolean
+  nome: string
+}
+
+export async function listar(filtros: Filtros, signal: AbortSignal): Promise<Equipamento[]> {
+  return (await http.get<Equipamento[]>('', { params: filtros, signal })).data
 }
 
 export function cadastrar(dados: DadosEquipamento) {

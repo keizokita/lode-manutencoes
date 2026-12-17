@@ -11,6 +11,7 @@ import EstadoVazio from '@/components/EstadoVazio.vue'
 import FiltroNome from '@/components/FiltroNome.vue'
 import IndicadorCarregamento from '@/components/IndicadorCarregamento.vue'
 import Mensagem from '@/components/Mensagem.vue'
+import SeletorSituacao from '@/components/SeletorSituacao.vue'
 import { useEquipamentos } from '@/composables/useEquipamentos'
 import type { Equipamento } from '@/types/equipamento'
 
@@ -20,8 +21,9 @@ const {
   buscando,
   erroAoCarregar,
   aviso,
+  ativo,
   nome,
-  nomeAplicado,
+  filtrosAplicados,
   carregar,
   cadastrar,
   editar,
@@ -46,6 +48,7 @@ const emExclusao = ref<Equipamento | null>(null)
 
     <div class="filtros">
       <FiltroNome v-model="nome" :buscando="buscando && !carregando" />
+      <SeletorSituacao v-model="ativo" />
     </div>
 
     <div v-if="carregando" class="centro">
@@ -58,8 +61,13 @@ const emExclusao = ref<Equipamento | null>(null)
     </div>
 
     <EstadoVazio
-      v-else-if="equipamentos.length === 0 && nomeAplicado"
-      :mensagem="`Nenhum equipamento encontrado para '${nomeAplicado}'`"
+      v-else-if="equipamentos.length === 0 && filtrosAplicados.nome"
+      :mensagem="`Nenhum equipamento encontrado para '${filtrosAplicados.nome}'`"
+    />
+
+    <EstadoVazio
+      v-else-if="equipamentos.length === 0 && !filtrosAplicados.ativo"
+      mensagem="Nenhum equipamento desativado"
     />
 
     <EstadoVazio v-else-if="equipamentos.length === 0" mensagem="Nenhum equipamento cadastrado">
