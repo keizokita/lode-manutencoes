@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { faPlus } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import Cabecalho from '@/components/Cabecalho.vue'
 import ConfirmacaoDialog from '@/components/ConfirmacaoDialog.vue'
@@ -9,9 +9,11 @@ import EquipamentoCard from '@/components/EquipamentoCard.vue'
 import EquipamentoForm from '@/components/EquipamentoForm.vue'
 import EstadoVazio from '@/components/EstadoVazio.vue'
 import FiltroNome from '@/components/FiltroNome.vue'
+import FiltroStatus from '@/components/FiltroStatus.vue'
 import IndicadorCarregamento from '@/components/IndicadorCarregamento.vue'
 import Mensagem from '@/components/Mensagem.vue'
 import SeletorSituacao from '@/components/SeletorSituacao.vue'
+import { ROTULOS_STATUS } from '@/constants/rotulos'
 import { useEquipamentos } from '@/composables/useEquipamentos'
 import type { Equipamento } from '@/types/equipamento'
 
@@ -23,6 +25,7 @@ const {
   aviso,
   ativo,
   nome,
+  status,
   filtrosAplicados,
   carregar,
   cadastrar,
@@ -31,6 +34,15 @@ const {
   desativar,
   reativar,
 } = useEquipamentos()
+
+/** Ex.: "'bomba' e 'Crítico'"; vazio quando não há filtro de nome nem de status. */
+const termoAplicado = computed(() => {
+  const { nome, status } = filtrosAplicados.value
+  return [nome, status && ROTULOS_STATUS[status]]
+    .filter(Boolean)
+    .map((termo) => `'${termo}'`)
+    .join(' e ')
+})
 
 const cadastrando = ref(false)
 const emEdicao = ref<Equipamento | null>(null)
@@ -49,6 +61,7 @@ const emExclusao = ref<Equipamento | null>(null)
 
     <div class="filtros">
       <FiltroNome v-model="nome" :buscando="buscando && !carregando" />
+      <FiltroStatus v-model="status" />
       <SeletorSituacao v-model="ativo" />
     </div>
 
@@ -62,8 +75,8 @@ const emExclusao = ref<Equipamento | null>(null)
     </div>
 
     <EstadoVazio
-      v-else-if="equipamentos.length === 0 && filtrosAplicados.nome"
-      :mensagem="`Nenhum equipamento encontrado para '${filtrosAplicados.nome}'`"
+      v-else-if="equipamentos.length === 0 && termoAplicado"
+      :mensagem="`Nenhum equipamento encontrado para ${termoAplicado}`"
     />
 
     <EstadoVazio

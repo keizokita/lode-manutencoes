@@ -29,6 +29,8 @@ http.interceptors.response.use(undefined, (erro) => {
 export interface Filtros {
   ativo: boolean
   nome: string
+  /** Ausente: todos os status */
+  status?: Status
 }
 
 export async function listar(filtros: Filtros, signal: AbortSignal): Promise<Equipamento[]> {
