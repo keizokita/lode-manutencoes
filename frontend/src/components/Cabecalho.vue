@@ -1,10 +1,5 @@
 <script setup lang="ts">
-// O logotipo só aparece se o arquivo oficial estiver na pasta; nunca é substituído por um desenho (RF-32).
-const arquivos = import.meta.glob<string>('../assets/marca/logo-lode-fundo-roxo.png', {
-  eager: true,
-  import: 'default',
-})
-const logotipo = Object.values(arquivos)[0]
+import logotipo from '@/assets/marca/logo-lode-fundo-roxo.png'
 </script>
 
 <template>
@@ -15,10 +10,8 @@ const logotipo = Object.values(arquivos)[0]
       <circle class="arco" cx="130" cy="64" r="68" />
     </svg>
     <div class="marca">
-      <template v-if="logotipo">
-        <img :src="logotipo" alt="LODE — We Love Code" class="logotipo" />
-        <span class="divisor" aria-hidden="true"></span>
-      </template>
+      <img :src="logotipo" alt="LODE — We Love Code" class="logotipo" />
+      <span class="divisor" aria-hidden="true"></span>
       <span class="nome">manutenções</span>
     </div>
     <slot />
