@@ -7,7 +7,7 @@ Este projeto foi planejado numa conversa com o Claude e implementado por um agen
 | 01 | [Planejamento com SDD](01-planejamento-sdd.md) | Claude (conversa) | Specs, ADRs, identidade visual, registro de decisões |
 | 02 | [Back-end](02-prompt-backend.md) | Agente de desenvolvimento | Fases 0 a 4: estrutura, domínio, API, testes |
 | 03 | [Front-end e entrega](03-prompt-frontend.md) | Agente de desenvolvimento | Fases 5 e 6: tela, README, tutorial, tag |
-| 04 | Relato do agente *(a preencher pelo agente, SPEC-07)* | — | Como o agente usou os prompts e onde precisou perguntar |
+| 04 | [Relato do agente](04-relato-do-agente.md) | — | Como o agente usou os prompts e onde precisou perguntar |
 
 ## Fluxo de pensamento na construção dos prompts
 O problema a resolver: um agente de IA que não participou do planejamento tende a **preencher lacunas inventando**. Cada seção dos prompts de desenvolvimento existe para fechar uma dessas brechas.
