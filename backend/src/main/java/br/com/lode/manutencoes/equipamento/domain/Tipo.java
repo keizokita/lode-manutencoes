@@ -4,7 +4,12 @@ public enum Tipo {
 
 	BOMBA("Bomba"),
 	PAINEL("Painel"),
-	TUBULACAO("Tubulação");
+	TUBULACAO("Tubulação"),
+	RESERVATORIO("Reservatório"),
+	VALVULA("Válvula"),
+	FILTRO("Filtro"),
+	HIDROMETRO("Hidrômetro"),
+	SENSOR_NIVEL("Sensor de Nível");
 
 	private final String exibicao;
 
