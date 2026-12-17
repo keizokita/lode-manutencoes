@@ -19,7 +19,7 @@ Java 27 · Spring Boot 4.2 · PostgreSQL 19 · Flyway · Vue 3.5 · Vite 8 · Ty
 ## Principais decisões
 | Decisão | Motivo |
 |---|---|
-| "Excluir" desativa, sem apagar ([ADR-0004](docs/adr/0004-validacao-em-duas-camadas.md)) | O histórico do equipamento não se perde, e ele pode ser reativado com o status de antes |
+| "Excluir" desativa, sem apagar ([D-025 e D-027](docs/registro-de-decisoes.md)) | O registro do equipamento não se perde, e ele pode ser reativado com o status de antes |
 | Nome único só entre ativos, garantido pelo banco ([ADR-0005](docs/adr/0005-unicidade-do-nome-entre-ativos.md)) | Uma bomba nova pode herdar o nome da que foi desativada, e duas requisições simultâneas não criam nomes repetidos |
 | Regras dentro da entidade ([ADR-0004](docs/adr/0004-validacao-em-duas-camadas.md)) | Os testes obrigatórios rodam em milissegundos, sem subir o Spring |
 | Filtros no servidor ([ADR-0010](docs/adr/0010-onde-rodam-os-filtros.md)) | A regra de comparar nomes existe num lugar só |
@@ -159,6 +159,3 @@ cd backend
 ## Evoluções futuras
 - Ordens de serviço ligadas aos equipamentos.
 - Busca por nome indexada com `pg_trgm`, para listas muito grandes.
-- Paginação da listagem.
-- Histórico de mudanças de status.
-- Login e permissões.
