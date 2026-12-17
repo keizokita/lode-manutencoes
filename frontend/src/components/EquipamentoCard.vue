@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { faPen } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 
 import { CORES_STATUS, ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
@@ -6,6 +8,7 @@ import type { Equipamento } from '@/types/equipamento'
 import { formatarData } from '@/utils/formatarData'
 
 const props = defineProps<{ equipamento: Equipamento }>()
+const emit = defineEmits<{ editar: [] }>()
 
 const cores = computed(() => CORES_STATUS[props.equipamento.status])
 </script>
@@ -18,6 +21,11 @@ const cores = computed(() => CORES_STATUS[props.equipamento.status])
     <p>
       <span class="selo">{{ ROTULOS_STATUS[equipamento.status] }}</span>
     </p>
+    <div class="acoes">
+      <button type="button" class="botao botao--secundario" @click="emit('editar')">
+        <FontAwesomeIcon :icon="faPen" /> Editar
+      </button>
+    </div>
   </article>
 </template>
 
@@ -41,6 +49,14 @@ const cores = computed(() => CORES_STATUS[props.equipamento.status])
 
 .detalhe {
   color: var(--cor-texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin-top: auto;
+  padding-top: var(--espaco-2);
 }
 
 .selo {

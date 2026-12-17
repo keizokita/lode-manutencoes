@@ -1,7 +1,12 @@
 import { onMounted, ref, watch } from 'vue'
 
 import * as api from '@/services/api'
-import type { Equipamento } from '@/types/equipamento'
+import type { DadosEquipamento, Equipamento } from '@/types/equipamento'
+
+export interface Aviso {
+  tipo: 'sucesso' | 'erro'
+  texto: string
+}
 
 const PAUSA_DE_DIGITACAO = 300
 
@@ -13,6 +18,8 @@ export function useEquipamentos() {
   /** Buscas seguintes: a lista atual continua visível. */
   const buscando = ref(false)
   const erroAoCarregar = ref(false)
+
+  const aviso = ref<Aviso | null>(null)
 
   const nome = ref('')
   /** Termo da lista que está na tela, que pode estar atrás do que está sendo digitado. */
@@ -52,7 +59,32 @@ export function useEquipamentos() {
     pausa = setTimeout(buscar, PAUSA_DE_DIGITACAO)
   })
 
+  /** Executa a operação na API, avisa o usuário e atualiza a lista sem recarregar a página. */
+  async function executar(operacao: Promise<unknown>, sucesso: string) {
+    await operacao
+    aviso.value = { tipo: 'sucesso', texto: sucesso }
+    void buscar()
+  }
+
+  // O formulário mostra os próprios erros, então cadastrar e editar deixam o erro passar.
+  const cadastrar = (dados: DadosEquipamento) =>
+    executar(api.cadastrar(dados), 'Equipamento cadastrado')
+
+  const editar = (id: number, dados: DadosEquipamento) =>
+    executar(api.editar(id, dados), 'Equipamento atualizado')
+
   onMounted(carregar)
 
-  return { equipamentos, carregando, buscando, erroAoCarregar, nome, nomeAplicado, carregar }
+  return {
+    equipamentos,
+    carregando,
+    buscando,
+    erroAoCarregar,
+    aviso,
+    nome,
+    nomeAplicado,
+    carregar,
+    cadastrar,
+    editar,
+  }
 }

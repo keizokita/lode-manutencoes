@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import type { Equipamento, ErroResponse } from '@/types/equipamento'
+import type { DadosEquipamento, Equipamento, ErroResponse } from '@/types/equipamento'
 
 const FALHA_DE_CONEXAO = 'Não foi possível concluir a operação. Tente novamente'
 
@@ -8,6 +8,7 @@ const FALHA_DE_CONEXAO = 'Não foi possível concluir a operação. Tente novame
 export class ErroApi extends Error {
   constructor(
     mensagem: string,
+    readonly status?: number,
     readonly campos: Record<string, string> = {},
   ) {
     super(mensagem)
@@ -22,9 +23,17 @@ http.interceptors.response.use(undefined, (erro) => {
   // Sem "erro" no corpo, a resposta não veio da nossa API (ex.: servidor fora do ar)
   if (!corpo?.erro || !corpo.mensagem) throw new ErroApi(FALHA_DE_CONEXAO)
   const campos = (corpo.campos ?? []).map(({ campo, mensagem }) => [campo, mensagem])
-  throw new ErroApi(corpo.mensagem, Object.fromEntries(campos))
+  throw new ErroApi(corpo.mensagem, corpo.status, Object.fromEntries(campos))
 })
 
 export async function listar(nome: string, signal: AbortSignal): Promise<Equipamento[]> {
   return (await http.get<Equipamento[]>('', { params: { nome: nome || undefined }, signal })).data
+}
+
+export function cadastrar(dados: DadosEquipamento) {
+  return http.post('', dados)
+}
+
+export function editar(id: number, dados: DadosEquipamento) {
+  return http.put(`/${id}`, dados)
 }

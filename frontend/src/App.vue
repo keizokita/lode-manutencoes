@@ -1,17 +1,41 @@
 <script setup lang="ts">
+import { faPlus } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { ref } from 'vue'
+
 import Cabecalho from '@/components/Cabecalho.vue'
 import EquipamentoCard from '@/components/EquipamentoCard.vue'
+import EquipamentoForm from '@/components/EquipamentoForm.vue'
 import EstadoVazio from '@/components/EstadoVazio.vue'
 import FiltroNome from '@/components/FiltroNome.vue'
 import IndicadorCarregamento from '@/components/IndicadorCarregamento.vue'
+import Mensagem from '@/components/Mensagem.vue'
 import { useEquipamentos } from '@/composables/useEquipamentos'
+import type { Equipamento } from '@/types/equipamento'
 
-const { equipamentos, carregando, buscando, erroAoCarregar, nome, nomeAplicado, carregar } =
-  useEquipamentos()
+const {
+  equipamentos,
+  carregando,
+  buscando,
+  erroAoCarregar,
+  aviso,
+  nome,
+  nomeAplicado,
+  carregar,
+  cadastrar,
+  editar,
+} = useEquipamentos()
+
+const cadastrando = ref(false)
+const emEdicao = ref<Equipamento | null>(null)
 </script>
 
 <template>
-  <Cabecalho />
+  <Cabecalho>
+    <button type="button" class="botao botao--cabecalho" @click="cadastrando = true">
+      <FontAwesomeIcon :icon="faPlus" /> Novo equipamento
+    </button>
+  </Cabecalho>
 
   <main class="area">
     <h1 class="titulo">equipamentos</h1>
@@ -34,17 +58,42 @@ const { equipamentos, carregando, buscando, erroAoCarregar, nome, nomeAplicado, 
       :mensagem="`Nenhum equipamento encontrado para '${nomeAplicado}'`"
     />
 
-    <EstadoVazio v-else-if="equipamentos.length === 0" mensagem="Nenhum equipamento cadastrado" />
+    <EstadoVazio v-else-if="equipamentos.length === 0" mensagem="Nenhum equipamento cadastrado">
+      <button type="button" class="botao" @click="cadastrando = true">Cadastrar equipamento</button>
+    </EstadoVazio>
 
     <ul v-else class="lista">
       <li v-for="equipamento in equipamentos" :key="equipamento.id">
-        <EquipamentoCard :equipamento="equipamento" />
+        <EquipamentoCard :equipamento="equipamento" @editar="emEdicao = equipamento" />
       </li>
     </ul>
   </main>
+
+  <EquipamentoForm v-if="cadastrando" :salvar="cadastrar" @fechar="cadastrando = false" />
+  <EquipamentoForm
+    v-if="emEdicao"
+    :equipamento="emEdicao"
+    :salvar="(dados) => editar(emEdicao!.id, dados)"
+    @fechar="emEdicao = null"
+  />
+  <Mensagem v-model="aviso" />
 </template>
 
 <style scoped>
+.botao--cabecalho,
+.botao--cabecalho:hover {
+  border-color: var(--cor-secundaria);
+  background: transparent;
+}
+
+.botao--cabecalho:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao--cabecalho:focus-visible {
+  outline-color: var(--cor-superficie);
+}
+
 .area {
   max-width: 1200px;
   margin: 0 auto;
