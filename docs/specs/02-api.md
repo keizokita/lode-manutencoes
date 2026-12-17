@@ -1,6 +1,6 @@
 # SPEC-02 — API de equipamentos
 
-**Status:** Aprovada · **Versão:** 1.1 · **Data:** 16/12/2026
+**Status:** Aprovada · **Versão:** 1.2 · **Data:** 16/12/2026
 **Origem no teste:** Atividade 1 ("endpoints necessários para a realização do CRUD")
 **Ordem:** 3ª de 6 · **Depende de:** SPEC-00, SPEC-01 · **É base para:** SPEC-03
 
@@ -24,7 +24,8 @@ Observações:
 - **RF-01 — parâmetros opcionais:**
   - `ativo`: `true` (padrão) lista só os ativos; `false` lista só os desativados (D-027). Qualquer outro valor responde 400.
   - `nome`: filtra pelo nome. O termo pode estar em qualquer parte do nome, ignorando maiúsculas e acentos. Se a interface vai usar esse parâmetro ou filtrar no navegador, decide-se na arquitetura (AQ-01).
-  - Os dois podem ser combinados: `GET /api/equipamentos?ativo=false&nome=bomba`.
+  - `status`: um dos códigos de status; lista só os equipamentos com ele (D-066). Sem o parâmetro, traz todos. Valor fora da lista responde 400.
+  - Os três podem ser combinados: `GET /api/equipamentos?ativo=false&nome=bomba&status=CRITICO`.
 - **RF-02** devolve o equipamento esteja ele ativo ou desativado (D-028).
 - **404** só acontece para id inexistente (D-028).
 - **RF-04, RF-05 e RF-06** respondem 422 se o equipamento estiver desativado (RN-09).
@@ -40,6 +41,11 @@ A API usa códigos fixos. A interface converte para os textos de exibição.
 | `BOMBA` | Bomba |
 | `PAINEL` | Painel |
 | `TUBULACAO` | Tubulação |
+| `RESERVATORIO` | Reservatório |
+| `VALVULA` | Válvula |
+| `FILTRO` | Filtro |
+| `HIDROMETRO` | Hidrômetro |
+| `SENSOR_NIVEL` | Sensor de Nível |
 
 | Status (código) | Exibição |
 |---|---|
@@ -119,6 +125,7 @@ Alterar status (RF-05), requisição:
 - **CA-02.11** — Dado um equipamento desativado sem conflito de nome, quando RF-17 for chamado, então a resposta é 200 com `ativo: true` e o status de antes.
 - **CA-02.12** — Dado um equipamento desativado cujo nome está em uso por outro ativo, quando RF-17 for chamado, então a resposta é 409.
 - **CA-02.13** — Dado um equipamento ativo, quando RF-17 for chamado, então a resposta é 422.
+- **CA-02.14** — Dados equipamentos com status diferentes, quando RF-01 for chamado com `status=CRITICO`, então só os críticos aparecem, e os outros filtros continuam valendo.
 
 ## Casos de borda
 - Lista vazia retorna 200 com `[]`.
@@ -126,3 +133,4 @@ Alterar status (RF-05), requisição:
 ## Histórico de decisões
 - 16/12/2026 — D-010, D-015, D-016, D-025, D-026 incorporadas.
 - 16/12/2026 — v1.1: parâmetro `ativo` em RF-01, nova RF-17, campo `ativo` nas respostas, 422 para alterações em desativados (D-027, D-028, D-029).
+- 17/12/2026 — v1.2: cinco tipos novos (D-065) e parâmetro `status` em RF-01 (D-066).

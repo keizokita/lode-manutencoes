@@ -29,7 +29,7 @@ Feitos depois dos obrigatórios, nesta ordem.
 | T-07 | Nome repetido entre ativos é recusado; igual a um desativado é aceito; edição mantendo o próprio nome é aceita | RN-10 | CA-01.10, CA-01.11, CA-01.12 |
 | T-08 | Desativação mantém o registro e o status; equipamento desativado não pode ser editado, ter status alterado nem ser desativado de novo; consulta de desativados traz só os desativados | RN-09 | CA-01.13, CA-01.14, CA-01.18 |
 | T-09 | Reativação volta a ativo com o status de antes; é recusada se o equipamento já estiver ativo ou se o nome estiver em uso por outro ativo | RN-11 | CA-01.15, CA-01.16, CA-01.17 |
-| T-10 | **Opcional, se der tempo.** A API devolve os códigos e o formato de erro da SPEC-02 | — | CA-02.1 a CA-02.13 |
+| T-10 | **Opcional, se der tempo.** A API devolve os códigos e o formato de erro da SPEC-02 | — | CA-02.1 a CA-02.14 |
 
 ## Convenções
 - O nome do método descreve o comportamento: `naoDeveCadastrarSemNome`, `deveAlterarStatusQuandoNovoStatusForDiferente`.

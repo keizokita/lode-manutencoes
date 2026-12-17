@@ -1,6 +1,6 @@
 # SPEC-03 — Interface de equipamentos
 
-**Status:** Aprovada · **Versão:** 1.2 · **Data:** 16/12/2026
+**Status:** Aprovada · **Versão:** 1.3 · **Data:** 16/12/2026
 **Origem no teste:** Atividade 2
 **Ordem:** 4ª de 6 · **Depende de:** SPEC-00, SPEC-01, SPEC-02
 
@@ -15,7 +15,8 @@ Uma tela única e reativa que consome a API (SPEC-02) para mostrar os equipament
 - **RF-11 — Alteração de status.** Cada card ativo permite trocar o status diretamente, sem abrir o formulário. O status atual não aparece como opção de troca.
 - **RF-12 — Exclusão.** O botão se chama "Excluir" e pede confirmação ("Desativar este equipamento? Ele sairá da lista de ativos e poderá ser reativado depois."). Confirmado, o card some da visão de ativos (RN-09).
 - **RF-18 — Filtro de situação (D-027).** Um seletor com duas opções, "Ativos" (padrão) e "Desativados", troca a visão da lista. O filtro por nome continua aplicado ao trocar de visão.
-- **RF-21 — Filtros no endereço (D-048).** Os filtros de nome e de situação aparecem no endereço da página. Recarregar a página ou abrir o link mantém os mesmos filtros.
+- **RF-33 — Filtro por status (D-066).** Uma lista com "Todos os status" (padrão) e os três status mostra só os cards do status escolhido. Combina com o filtro por nome e com a situação, e busca na hora.
+- **RF-21 — Filtros no endereço (D-048).** Os filtros de nome, de situação e de status aparecem no endereço da página. Recarregar a página ou abrir o link mantém os mesmos filtros.
 - **RF-19 — Card desativado (D-027).** Na visão "Desativados", o card aparece acinzentado, com a etiqueta "Desativado", e mostra o status em texto. A única ação disponível é "Reativar", sem confirmação. Reativado, o card some da visão de desativados e aparece de novo na de ativos (RN-11).
 - **RNF-01 — Acessibilidade.** Status identificado por cor **e** texto.
 - **RNF-02 — Retorno ao usuário.** Toda ação mostra uma mensagem de sucesso ou erro. Mensagens de erro da API (ex.: 409 de nome repetido) são exibidas ao usuário.
@@ -35,7 +36,7 @@ Cards desativados ficam em cinza, independentemente do status (RF-19).
 | Carregando | Indicador de carregamento no lugar da lista |
 | Sem equipamentos ativos | "Nenhum equipamento cadastrado" + botão de cadastrar |
 | Sem equipamentos desativados | "Nenhum equipamento desativado" |
-| Filtro sem resultado | "Nenhum equipamento encontrado para '<termo>'" |
+| Filtro sem resultado | "Nenhum equipamento encontrado para '<termo>'". Com filtro de status, o nome do status entra como termo (ex.: 'bomba' e 'Crítico') |
 | Erro de conexão | "Não foi possível carregar os equipamentos" + botão "Tentar novamente" |
 
 ## Critérios de aceite
@@ -55,8 +56,10 @@ Cards desativados ficam em cinza, independentemente do status (RF-19).
 - **CA-03.14** — Dado um desativado cujo nome está em uso por um ativo, quando o usuário clicar em "Reativar", então aparece "Já existe um equipamento ativo com este nome" e nada muda.
 - **CA-03.15** — Dado o seletor em "Desativados" e o filtro "bom", quando aplicado, então só aparecem os desativados com "bom" no nome.
 - **CA-03.16** — Dados o seletor em "Desativados" e o filtro "bom", quando o usuário recarregar a página, então a tela volta com os mesmos dois filtros aplicados.
+- **CA-03.17** — Dados equipamentos com status diferentes, quando o usuário escolher "Crítico" no filtro de status, então só os críticos aparecem, e recarregar a página mantém o filtro.
 
 ## Histórico de decisões
 - 16/12/2026 — D-017, D-018, D-019, D-025, D-026 incorporadas.
 - 16/12/2026 — v1.1: RF-18 e RF-19 criadas (D-027).
 - 17/12/2026 — v1.2: RF-21 e CA-03.16 criadas; filtro por nome definido na ADR-0010 (D-048).
+- 17/12/2026 — v1.3: RF-33 e CA-03.17 criadas (D-066).

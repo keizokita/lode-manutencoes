@@ -4,12 +4,12 @@
 **Specs relacionadas:** SPEC-02 (RF-01), SPEC-03 (RF-09, RF-18, RF-21, CA-03.16)
 
 ## Contexto
-Há dois filtros: situação (ativos ou desativados) e nome em tempo real. A primeira versão desta ADR (D-040) filtrava o nome no navegador. Na revisão, o usuário pediu a melhor prática. O problema da primeira versão: a regra de comparação (ignorar maiúsculas, acentos e espaços nas pontas) ficaria escrita duas vezes, em Java e em TypeScript, e poderia divergir. Isso contraria o princípio P-04 (o servidor é a fonte da verdade).
+Há três filtros: situação (ativos ou desativados), nome em tempo real e status (acrescentado pela D-066). A primeira versão desta ADR (D-040) filtrava o nome no navegador. Na revisão, o usuário pediu a melhor prática. O problema da primeira versão: a regra de comparação (ignorar maiúsculas, acentos e espaços nas pontas) ficaria escrita duas vezes, em Java e em TypeScript, e poderia divergir. Isso contraria o princípio P-04 (o servidor é a fonte da verdade).
 
 ## Decisão
-Os dois filtros rodam no servidor, por `GET /api/equipamentos?ativo=true|false&nome=<termo>` (SPEC-02, RF-01).
+Os filtros rodam no servidor, por `GET /api/equipamentos?ativo=true|false&nome=<termo>&status=<código>` (SPEC-02, RF-01).
 
-1. **Pausa de digitação (debounce) de 300 ms:** a busca é enviada quando a pessoa para de digitar por 300 ms. Trocar o seletor Ativos/Desativados busca na hora.
+1. **Pausa de digitação (debounce) de 300 ms:** a busca é enviada quando a pessoa para de digitar por 300 ms. Trocar o seletor Ativos/Desativados ou o status busca na hora.
 2. **Cancelamento:** cada nova busca cancela a anterior ainda em andamento (`AbortController`, aceito pelo axios). Uma resposta atrasada nunca sobrescreve um resultado mais novo.
 3. **Filtros no endereço da página:** `?ativo=false&nome=bom` fica sincronizado com a tela (`history.replaceState`, sem biblioteca de rotas). Ao abrir ou recarregar a página, os filtros do endereço são aplicados.
 4. **Indicador discreto de busca:** durante a busca, a lista atual continua visível com um indicador leve; o estado "Carregando" da SPEC-03 fica só para a primeira carga.
