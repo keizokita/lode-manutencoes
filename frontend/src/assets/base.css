@@ -182,6 +182,8 @@ p {
 
   /* O recorte abre de cima para baixo; a folga de 32px deixa a sombra aparecer */
   select.campo::picker(select) {
+    /* Abre para baixo; só sobe quando não cabe */
+    position-try-order: normal;
     margin-block: var(--espaco-1);
     padding: var(--espaco-1);
     border: 1px solid var(--cor-borda);
