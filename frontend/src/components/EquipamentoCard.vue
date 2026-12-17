@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { faPen, faTrash } from '@fortawesome/free-solid-svg-icons'
+import { faPen, faRotateLeft, faTrash } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 
@@ -8,7 +8,7 @@ import type { Equipamento, Status } from '@/types/equipamento'
 import { formatarData } from '@/utils/formatarData'
 
 const props = defineProps<{ equipamento: Equipamento }>()
-const emit = defineEmits<{ editar: []; excluir: []; alterarStatus: [status: Status] }>()
+const emit = defineEmits<{ editar: []; excluir: []; reativar: []; alterarStatus: [status: Status] }>()
 
 const cores = computed(() => CORES_STATUS[props.equipamento.status])
 
@@ -24,31 +24,45 @@ function escolherStatus(evento: Event) {
 </script>
 
 <template>
-  <article class="card">
+  <article class="card" :class="{ 'card--desativado': !equipamento.ativo }">
     <h2 class="nome">{{ equipamento.nome }}</h2>
     <p class="detalhe">{{ ROTULOS_TIPO[equipamento.tipo] }}</p>
     <p class="detalhe">Instalado em {{ formatarData(equipamento.dataInstalacao) }}</p>
-    <p>
-      <span class="selo">{{ ROTULOS_STATUS[equipamento.status] }}</span>
+    <p v-if="!equipamento.ativo" class="situacao">
+      <span class="selo selo--lode selo--desativado">Desativado</span>
+      {{ ROTULOS_STATUS[equipamento.status] }}
     </p>
-    <select
-      class="campo"
-      :aria-label="`Alterar status de ${equipamento.nome}`"
-      @change="escolherStatus"
+    <p v-else>
+      <span class="selo selo--status">{{ ROTULOS_STATUS[equipamento.status] }}</span>
+    </p>
+    <button
+      v-if="!equipamento.ativo"
+      type="button"
+      class="botao botao--secundario reativar"
+      @click="emit('reativar')"
     >
-      <option value="" selected disabled>Alterar status</option>
-      <option v-for="status in outrosStatus" :key="status" :value="status">
-        {{ ROTULOS_STATUS[status] }}
-      </option>
-    </select>
-    <div class="acoes">
-      <button type="button" class="botao botao--secundario" @click="emit('editar')">
-        <FontAwesomeIcon :icon="faPen" /> Editar
-      </button>
-      <button type="button" class="botao botao--perigo" @click="emit('excluir')">
-        <FontAwesomeIcon :icon="faTrash" /> Excluir
-      </button>
-    </div>
+      <FontAwesomeIcon :icon="faRotateLeft" /> Reativar
+    </button>
+    <template v-else>
+      <select
+        class="campo"
+        :aria-label="`Alterar status de ${equipamento.nome}`"
+        @change="escolherStatus"
+      >
+        <option value="" selected disabled>Alterar status</option>
+        <option v-for="status in outrosStatus" :key="status" :value="status">
+          {{ ROTULOS_STATUS[status] }}
+        </option>
+      </select>
+      <div class="acoes">
+        <button type="button" class="botao botao--secundario" @click="emit('editar')">
+          <FontAwesomeIcon :icon="faPen" /> Editar
+        </button>
+        <button type="button" class="botao botao--perigo" @click="emit('excluir')">
+          <FontAwesomeIcon :icon="faTrash" /> Excluir
+        </button>
+      </div>
+    </template>
   </article>
 </template>
 
@@ -63,6 +77,28 @@ function escolherStatus(evento: Event) {
   border-radius: var(--raio-card);
   background: var(--cor-superficie);
   box-shadow: var(--sombra-card);
+}
+
+.card--desativado {
+  border-left-color: var(--status-desativado);
+  background: var(--status-desativado-fundo);
+}
+
+.situacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco-2);
+}
+
+.selo--desativado {
+  background: var(--status-desativado);
+  color: var(--cor-superficie);
+}
+
+.reativar {
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 .nome {
@@ -84,7 +120,7 @@ function escolherStatus(evento: Event) {
   gap: var(--espaco-2);
 }
 
-.selo {
+.selo--status {
   background: v-bind('cores.fundo');
   color: v-bind('cores.texto');
 }

@@ -90,6 +90,8 @@ export function useEquipamentos() {
 
   const desativar = (id: number) => executarNoCard(api.desativar(id), 'Equipamento desativado')
 
+  const reativar = (id: number) => executarNoCard(api.reativar(id), 'Equipamento reativado')
+
   onMounted(carregar)
 
   return {
@@ -106,5 +108,6 @@ export function useEquipamentos() {
     editar,
     alterarStatus,
     desativar,
+    reativar,
   }
 }
