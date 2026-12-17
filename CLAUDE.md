@@ -4,7 +4,7 @@ Este projeto segue SDD (Spec-Driven Development). As specs aprovadas são a font
 
 ## Antes de qualquer código
 1. Leia `docs/specs/README.md`. Ele traz a ordem obrigatória de leitura, a ordem de execução por fases e as regras.
-2. Leia as 6 specs de `docs/specs/` na ordem indicada (00 → 05).
+2. Leia as 8 specs de `docs/specs/` na ordem indicada (00 → 07).
 3. Leia `docs/registro-de-decisoes.md` para entender o motivo de cada decisão.
 4. Leia `docs/arquitetura.md` (visão geral e estrutura de pastas) e as ADRs de `docs/adr/`. Elas dizem *como* construir; as specs dizem *o quê*.
 5. ADR com status "Em revisão" ainda não vale: ao chegar na parte que depende dela, pare e pergunte ao usuário.
