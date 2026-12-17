@@ -156,6 +156,20 @@ cd backend
 ```
 **Esperado:** `Tests run: 56, Failures: 0, Errors: 0`. Precisa do Java 27. Os testes de API usam um PostgreSQL temporário no Docker; sem Docker, só eles são pulados.
 
+## Para quem vai avaliar
+Oito tópicos, em guias curtos, mostram o que foi feito, como e por quê:
+
+1. [Commits](docs/commits.md): o padrão das mensagens, a contagem por área e a skill que organiza os commits.
+2. [Modelo do banco](docs/banco-de-dados.md): a tabela, as regras de cada coluna e o índice de nome único.
+3. [Principais decisões técnicas](docs/decisoes-principais.md): as 10 escolhas que definem o projeto e o que foi descartado.
+4. [Prompts e raciocínio](docs/prompts/README.md): como a IA foi conduzida e o relato do agente que escreveu o código.
+5. [Specs e seus nomes](docs/specs/README.md#para-quem-vai-avaliar): o que é SDD, por que esses nomes e o que significa cada ID.
+6. [Como acessar o banco](docs/banco-de-dados.md#como-acessar): o comando `psql`, os dados para o DBeaver e consultas prontas.
+7. [Principais classes](docs/guia-do-codigo.md#onde-estão-as-principais-classes): o diagrama de classes e o mapa com links para o código.
+8. [Organização das pastas](docs/guia-do-codigo.md#por-que-o-back-end-está-organizado-assim): o motivo da estrutura do back-end e do front-end.
+
+![Modelo do banco](docs/imagens/modelo-banco.png)
+
 ## Evoluções futuras
 - Ordens de serviço ligadas aos equipamentos.
 - Busca por nome indexada com `pg_trgm`, para listas muito grandes.
