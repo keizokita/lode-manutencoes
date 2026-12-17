@@ -201,6 +201,23 @@ class EquipamentoApiTest {
 			.andExpect(jsonPath("$[*].nome", containsInAnyOrder("Bomba ativa", "Painel 100%")));
 	}
 
+	@Test
+	@DisplayName("CA-02.14 — status filtra a lista e combina com os outros filtros")
+	void deveFiltrarPorStatus() throws Exception {
+		salvar("Bomba 1", Status.CRITICO, true);
+		salvar("Bomba 2", Status.OPERACIONAL, true);
+		salvar("Painel", Status.CRITICO, true);
+		salvar("Bomba velha", Status.CRITICO, false);
+
+		mvc.perform(get(URL).param("status", "CRITICO"))
+			.andExpect(jsonPath("$[*].nome", contains("Bomba 1", "Painel")));
+		mvc.perform(get(URL).param("status", "CRITICO").param("nome", "bomba").param("ativo", "false"))
+			.andExpect(jsonPath("$[*].nome", contains("Bomba velha")));
+		mvc.perform(get(URL).param("status", "DESATIVADO"))
+			.andExpect(status().isBadRequest())
+			.andExpect(jsonPath("$.mensagem").value("Parâmetro inválido: status"));
+	}
+
 	@ParameterizedTest
 	@ValueSource(strings = { "abc", "1", "yes" })
 	@DisplayName("RF-01 — ativo diferente de true ou false responde 400")

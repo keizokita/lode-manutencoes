@@ -25,6 +25,7 @@ export function useEquipamentos() {
   const iniciais = lerFiltrosDaUrl()
   const ativo = ref(iniciais.ativo)
   const nome = ref(iniciais.nome)
+  const status = ref(iniciais.status)
   /** Filtros da lista que está na tela, que pode estar atrás do que está sendo digitado. */
   const filtrosAplicados = ref(iniciais)
 
@@ -36,7 +37,7 @@ export function useEquipamentos() {
     clearTimeout(pausa)
     requisicao?.abort()
     const atual = (requisicao = new AbortController())
-    const filtros = { ativo: ativo.value, nome: nome.value.trim() }
+    const filtros = { ativo: ativo.value, nome: nome.value.trim(), status: status.value }
     gravarFiltrosNaUrl(filtros)
     buscando.value = true
     try {
@@ -63,7 +64,7 @@ export function useEquipamentos() {
     pausa = setTimeout(buscar, PAUSA_DE_DIGITACAO)
   })
 
-  watch(ativo, buscar)
+  watch([ativo, status], buscar)
 
   /** Executa a operação na API, avisa o usuário e atualiza a lista sem recarregar a página. */
   async function executar(operacao: Promise<unknown>, sucesso: string) {
@@ -105,6 +106,7 @@ export function useEquipamentos() {
     aviso,
     ativo,
     nome,
+    status,
     filtrosAplicados,
     carregar,
     cadastrar,

@@ -1,6 +1,8 @@
 package br.com.lode.manutencoes.equipamento.service;
 
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 
 import br.com.lode.manutencoes.equipamento.domain.Equipamento;
 import br.com.lode.manutencoes.equipamento.domain.NomeNormalizador;
@@ -24,11 +26,13 @@ public class EquipamentoService {
 		this.repository = repository;
 	}
 
+	/** Sem status, traz todos (D-066). */
 	@Transactional(readOnly = true)
-	public List<EquipamentoResponse> listar(boolean ativo, String nome) {
+	public List<EquipamentoResponse> listar(boolean ativo, String nome, Status status) {
+		Set<Status> statusAceitos = status == null ? EnumSet.allOf(Status.class) : EnumSet.of(status);
 		return repository
-			.findByAtivoAndNomeNormalizadoContainingOrderByNomeNormalizadoAscIdAsc(ativo,
-					NomeNormalizador.normalizar(nome))
+			.findByAtivoAndNomeNormalizadoContainingAndStatusInOrderByNomeNormalizadoAscIdAsc(ativo,
+					NomeNormalizador.normalizar(nome), statusAceitos)
 			.stream()
 			.map(EquipamentoResponse::de)
 			.toList();
