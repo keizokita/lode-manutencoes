@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.LocalDate;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -168,10 +169,11 @@ class EquipamentoServiceTest {
 		void deveListarSoOsDesativados() {
 			Equipamento desativado = equipamento();
 			desativado.desativar();
-			when(repository.findByAtivoAndNomeNormalizadoContainingOrderByNomeNormalizadoAscIdAsc(false, ""))
+			when(repository.findByAtivoAndNomeNormalizadoContainingAndStatusInOrderByNomeNormalizadoAscIdAsc(false, "",
+					EnumSet.allOf(Status.class)))
 				.thenReturn(List.of(desativado));
 
-			List<EquipamentoResponse> lista = service.listar(false, "");
+			List<EquipamentoResponse> lista = service.listar(false, "", null);
 
 			assertThat(lista).singleElement().extracting(EquipamentoResponse::ativo).isEqualTo(false);
 		}

@@ -2,6 +2,7 @@ package br.com.lode.manutencoes.equipamento.controller;
 
 import java.util.List;
 
+import br.com.lode.manutencoes.equipamento.domain.Status;
 import br.com.lode.manutencoes.equipamento.dto.AlteracaoStatusRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
 import br.com.lode.manutencoes.equipamento.dto.EquipamentoEdicaoRequest;
@@ -41,8 +42,8 @@ public class EquipamentoController {
 			description = "Só os ativos por padrão; `ativo=false` lista só os desativados. Erros: 400.")
 	public List<EquipamentoResponse> listar(
 			@RequestParam(defaultValue = "true") @Pattern(regexp = "true|false") String ativo,
-			@RequestParam(defaultValue = "") String nome) {
-		return service.listar(Boolean.parseBoolean(ativo), nome);
+			@RequestParam(defaultValue = "") String nome, @RequestParam(required = false) Status status) {
+		return service.listar(Boolean.parseBoolean(ativo), nome, status);
 	}
 
 	@GetMapping("/{id}")
