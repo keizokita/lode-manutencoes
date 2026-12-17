@@ -16,6 +16,7 @@ import SeletorSituacao from '@/components/SeletorSituacao.vue'
 import { ROTULOS_STATUS } from '@/constants/rotulos'
 import { useEquipamentos } from '@/composables/useEquipamentos'
 import type { Equipamento } from '@/types/equipamento'
+import { vSurgir } from '@/utils/surgir'
 
 const {
   equipamentos,
@@ -89,7 +90,7 @@ const emExclusao = ref<Equipamento | null>(null)
     </EstadoVazio>
 
     <ul v-else class="lista">
-      <li v-for="equipamento in equipamentos" :key="equipamento.id">
+      <li v-for="equipamento in equipamentos" :key="equipamento.id" v-surgir>
         <EquipamentoCard
           :equipamento="equipamento"
           @editar="emEdicao = equipamento"

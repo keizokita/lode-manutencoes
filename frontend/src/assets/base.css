@@ -125,3 +125,21 @@ p {
   text-transform: uppercase;
   letter-spacing: 3.2px;
 }
+
+/* Usado pela diretiva v-surgir */
+.surgir {
+  opacity: 0;
+}
+
+.surgir--visivel {
+  opacity: 1;
+  animation: surgir var(--duracao-lenta) var(--curva) calc(var(--ordem) * var(--atraso-cascata))
+    backwards;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
