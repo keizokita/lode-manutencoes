@@ -1,0 +1,30 @@
+import axios from 'axios'
+
+import type { Equipamento, ErroResponse } from '@/types/equipamento'
+
+const FALHA_DE_CONEXAO = 'Não foi possível concluir a operação. Tente novamente'
+
+/** Erro já pronto para a tela: mensagem geral e, nos 400 de validação, uma mensagem por campo. */
+export class ErroApi extends Error {
+  constructor(
+    mensagem: string,
+    readonly campos: Record<string, string> = {},
+  ) {
+    super(mensagem)
+  }
+}
+
+const http = axios.create({ baseURL: '/api/equipamentos' })
+
+http.interceptors.response.use(undefined, (erro) => {
+  if (axios.isCancel(erro)) throw erro
+  const corpo: Partial<ErroResponse> | undefined = erro.response?.data
+  // Sem "erro" no corpo, a resposta não veio da nossa API (ex.: servidor fora do ar)
+  if (!corpo?.erro || !corpo.mensagem) throw new ErroApi(FALHA_DE_CONEXAO)
+  const campos = (corpo.campos ?? []).map(({ campo, mensagem }) => [campo, mensagem])
+  throw new ErroApi(corpo.mensagem, Object.fromEntries(campos))
+})
+
+export async function listar(): Promise<Equipamento[]> {
+  return (await http.get<Equipamento[]>('')).data
+}
