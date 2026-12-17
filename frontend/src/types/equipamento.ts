@@ -13,6 +13,15 @@ export interface Equipamento {
   ativo: boolean
 }
 
+/** O que o formulário envia. Campos vazios vão como null e a API aponta cada erro. */
+export interface DadosEquipamento {
+  nome: string
+  tipo: Tipo | null
+  dataInstalacao: string | null
+  /** Só no cadastro (RN-08) */
+  status?: Status
+}
+
 export interface ErroResponse {
   status: number
   erro: string
