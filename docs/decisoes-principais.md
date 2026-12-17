@@ -1,7 +1,7 @@
 # Decisões principais
 
 Resumo para quem vai avaliar: as 10 decisões que mais definem o projeto, com o que foi descartado e por quê.
-O histórico completo (D-001 a D-079, com cada rodada de debate) está em [`registro-de-decisoes.md`](registro-de-decisoes.md), e as decisões de arquitetura em [`adr/`](adr/README.md).
+O histórico completo (D-001 a D-080, com cada rodada de debate) está em [`registro-de-decisoes.md`](registro-de-decisoes.md), e as decisões de arquitetura em [`adr/`](adr/README.md).
 
 ## Linha do tempo
 | Passo | O que foi decidido | Resultado |
@@ -11,6 +11,7 @@ O histórico completo (D-001 a D-079, com cada rodada de debate) está em [`regi
 | 3 | Identidade visual | SPEC-06 |
 | 4 | Documentação para quem vai avaliar | SPEC-07 e estes guias |
 | — | Implementação | feita por um agente de IA, seguindo as specs na ordem |
+| — | Melhorias pedidas depois de ver a tela pronta (D-063 a D-070) | cinco tipos novos, filtro por status, calendário próprio e animações, registrados nas specs antes do código |
 
 Cada passo foi debatido antes de aprovado. Combinamos uma regra para manter o ritmo: proposta não comentada pelo usuário conta como aprovada, e fica registrada assim.
 
@@ -18,7 +19,7 @@ Cada passo foi debatido antes de aprovado. Combinamos uma regra para manter o ri
 
 | # | Decisão | Descartado | Por quê |
 |---|---|---|---|
-| 1 | **Specs antes do código (SDD)**, numeradas por ordem de dependência (D-001 a D-006) | Começar pelo código | Cada regra tem um ID que aparece na spec, no teste e no commit, e assim dá para rastrear qualquer linha até o requisito |
+| 1 | **Specs antes do código (SDD)**, numeradas por ordem de dependência (D-001 a D-006) | Começar pelo código | Cada regra tem um ID que aparece na spec e no teste, e cada commit cita a spec que o pediu. Assim dá para rastrear o código até o requisito |
 | 2 | **Só o que as atividades pedem**: ordens de serviço ficam fora (D-007) | Criar a entidade `OrdemServico` | Nenhuma atividade pede, e o status "Manutenção Necessária" já cobre a necessidade de manutenção |
 | 3 | **Alteração de status livre**, recusando valor inexistente ou igual ao atual, e só por uma operação própria (D-009, D-014) | Máquina de estados; status mudando na edição geral | Regra simples e testável, num lugar só |
 | 4 | **Exclusão lógica** com o campo `ativo`, filtro de desativados e reativação (D-025, D-027, D-028) | Apagar o registro; "Desativado" como 4º status | Preserva o histórico sem misturar "como o equipamento está" com "se ainda está em uso" |

@@ -12,7 +12,7 @@
 | "primeiro sugira formatos e padrões" | A primeira entrega foi o *formato* das specs, não o conteúdo. O conteúdo veio depois, num formato já aprovado |
 | "vamos debater antes de qualquer aprovação" | A IA propõe com recomendação e alternativas; quem decide é o usuário |
 | "como próximo passo... a arquitetura" | Separou o *o quê* (specs) do *como* (ADRs) |
-| "cada passo e decisão deverá ser guardada" | Deu origem ao [registro de decisões](../registro-de-decisoes.md), com IDs D-001 a D-079 |
+| "cada passo e decisão deverá ser guardada" | Deu origem ao [registro de decisões](../registro-de-decisoes.md), com IDs D-001 a D-080 |
 
 ## Como a conversa evoluiu
 1. **Formatos** → template comum, IDs de rastreio, pasta `docs/` (Passo 1).

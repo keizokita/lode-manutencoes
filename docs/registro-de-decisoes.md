@@ -279,3 +279,7 @@ Tópicos trazidos pelo usuário: formato dos commits (skill smart-commit, criada
 **Passo 4 concluído** na parte de planejamento. Falta a execução (Fase 7, agente) e a mesclagem (Fase 8).
 
 Parte do Claude entregue em 17/12/2026: `docs/decisoes-principais.md`; `docs/prompts/` (README com o raciocínio, 01 planejamento, 02 back-end, 03 front-end); seção "Para quem vai avaliar" em `docs/specs/README.md`; motivação das pastas em `docs/guia-do-codigo.md`; imagem `docs/imagens/modelo-banco.png` (desenhada a partir da ADR-0006); SPEC-07; Fases 7 e 8 no índice. A tag de entrega passou do fim da Fase 6 para o fim da Fase 8.
+### Revisão da Fase 7 (17/12/2026)
+| ID | Decisão | Status |
+|---|---|---|
+| D-080 | Ajustes nos documentos prontos, sugeridos pelo agente: a imagem do banco mostra os 8 tipos e a migração V2; as decisões principais citam as melhorias (D-063 a D-070); os textos dizem que os commits citam a spec, e não cada regra; link para o relato do agente; `CLAUDE.md` manda ler as 8 specs | **Aprovada** pelo usuário |

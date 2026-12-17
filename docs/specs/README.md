@@ -15,7 +15,7 @@ Todas as specs estão **Aprovadas** (SPEC-00 a SPEC-07). Decisões e motivos: `d
 - As demais seguem as atividades do teste: 01 domínio (o Equipamento e suas regras), 02 API, 03 interface, 04 qualidade (testes), 05 versionamento e entrega. Depois vieram 06 identidade visual e 07 documentação para quem vai avaliar.
 - Toda spec tem o mesmo esqueleto: cabeçalho (status, versão, origem no teste), contexto, requisitos, regras, critérios de aceite, casos de borda e histórico.
 
-**Glossário dos IDs.** Os IDs são únicos no projeto inteiro e aparecem nas specs, nos testes e nos commits.
+**Glossário dos IDs.** Os IDs são únicos no projeto inteiro e aparecem nas specs e nos testes. Os commits citam a spec (ex.: `[SPEC-01]`).
 | Prefixo | Significa | Exemplo |
 |---|---|---|
 | P | Princípio da Constituição | P-04 — o servidor é a fonte da verdade |
@@ -121,7 +121,7 @@ Só depois da revisão do usuário. RF-42 (seção "Para quem vai avaliar" no RE
 
 1. **Não invente.** Não crie campos, valores, endpoints, telas, regras ou mensagens que não estejam nas specs.
 2. **Na dúvida, pare e pergunte.** Se algo não estiver nas specs, ou estiver ambíguo, pergunte ao usuário antes de decidir. Não preencha lacunas com suposições.
-3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-080).
+3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-081).
 4. **Cite os IDs.** Commits citam a spec (`[SPEC-02]`). Testes citam o critério na descrição (`CA-01.1`).
 5. **Uma coisa por vez.** Siga a ordem das fases e das listas. Não adiante funcionalidades de fases seguintes.
 6. **Fora do escopo** (não implemente): ordens de serviço, login, histórico de status, paginação, testes de front-end.
