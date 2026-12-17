@@ -1,6 +1,6 @@
 # SPEC-01 — Domínio: Equipamento
 
-**Status:** Aprovada · **Versão:** 1.1 · **Data:** 16/12/2026
+**Status:** Aprovada · **Versão:** 1.2 · **Data:** 16/12/2026
 **Origem no teste:** Atividade 1 (estrutura de dados) e Atividade 3 (regras testadas)
 **Ordem:** 2ª de 6 · **Depende de:** SPEC-00 · **É base para:** SPEC-02, SPEC-03, SPEC-04
 
@@ -19,7 +19,7 @@ O Equipamento é a única entidade do sistema. Esta spec define seus campos, os 
 
 **Não existem outros campos.** Não adicione campos que não estejam nesta tabela.
 
-## Valores permitidos (D-008)
+## Valores permitidos (D-008, D-065)
 Listas fechadas. Não existem outros valores.
 
 | Tipo |
@@ -27,6 +27,11 @@ Listas fechadas. Não existem outros valores.
 | Bomba |
 | Painel |
 | Tubulação |
+| Reservatório |
+| Válvula |
+| Filtro |
+| Hidrômetro |
+| Sensor de Nível |
 
 | Status | Significado |
 |---|---|
@@ -82,3 +87,4 @@ Listas fechadas. Não existem outros valores.
 ## Histórico de decisões
 - 16/12/2026 — D-008, D-009, D-011, D-012, D-013, D-014, D-025, D-026 incorporadas.
 - 16/12/2026 — v1.1: RN-09 revista e RN-11 criada (D-027, D-028, D-029).
+- 17/12/2026 — v1.2: cinco tipos novos (D-065).

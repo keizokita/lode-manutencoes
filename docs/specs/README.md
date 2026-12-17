@@ -89,7 +89,7 @@ Spec: 05.
 
 1. **Não invente.** Não crie campos, valores, endpoints, telas, regras ou mensagens que não estejam nas specs.
 2. **Na dúvida, pare e pergunte.** Se algo não estiver nas specs, ou estiver ambíguo, pergunte ao usuário antes de decidir. Não preencha lacunas com suposições.
-3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-065).
+3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-069).
 4. **Cite os IDs.** Commits citam a spec (`[SPEC-02]`). Testes citam o critério na descrição (`CA-01.1`).
 5. **Uma coisa por vez.** Siga a ordem das fases e das listas. Não adiante funcionalidades de fases seguintes.
 6. **Fora do escopo** (não implemente): ordens de serviço, login, histórico de status, paginação, testes de front-end.

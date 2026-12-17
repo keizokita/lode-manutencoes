@@ -1,6 +1,6 @@
 # SPEC-06 — Identidade visual (baseada na LODE)
 
-**Status:** Aprovada · **Versão:** 1.1 · **Data:** 17/12/2026
+**Status:** Aprovada · **Versão:** 1.2 · **Data:** 17/12/2026
 **Origem:** pedido do usuário (D-044)
 **Ordem:** 7ª · **Depende de:** SPEC-03 · **Vale para:** a Fase 5 (front-end). Tecnicamente, entra só em `src/assets/tokens.css` e nos estilos dos componentes (ADR-0011)
 
@@ -39,7 +39,7 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 ## Requisitos
 - **RF-22 — Paleta da LODE.** Roxo `#820AD1` como cor principal, ciano `#02E3E5` como secundária e limão só como acento eventual. Todas as cores vêm de variáveis de `tokens.css`.
 - **RF-23 — Tipografia.** Montserrat para títulos, rótulos e botões; Open Sans para textos, campos e cards. As fontes funcionam sem internet (PA-20).
-- **RF-24 — Cabeçalho no estilo do site.** Faixa roxa no topo, com o **logotipo oficial da LODE** (D-056) à esquerda, seguido de um divisor vertical fino em branco (opacidade 0,4) e da palavra "manutenções" em Montserrat 600, branco. À direita, o botão "Novo equipamento" no estilo de botão sobre roxo (contorno ciano).
+- **RF-24 — Cabeçalho no estilo do site.** Faixa roxa no topo, com o **logotipo oficial da LODE** (D-056) à esquerda, seguido de um divisor vertical fino em branco (opacidade 0,4) e da palavra "MANUTENÇÕES" em Montserrat 600, branco. À direita, o botão "Novo equipamento" no estilo de botão sobre roxo (contorno ciano).
 - **RF-32 — Logotipo oficial.** O logotipo é usado a partir dos arquivos oficiais do site da LODE, sem redesenhar, recortar, recolorir nem distorcer:
   | Arquivo no projeto | Origem oficial | Uso |
   |---|---|---|
@@ -54,6 +54,14 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 - **RF-29 — Linhas paralelas como decoração.** O cabeçalho tem, ao fundo e à direita, um desenho de 2 a 3 arcos paralelos finos em ciano e limão, com baixa opacidade, no estilo dos posts. É só decoração: não leva texto e é ignorado por leitores de tela.
 - **RF-30 — Estados vazios no estilo "hello".** As telas vazias ("Nenhum equipamento cadastrado", "Nenhum equipamento desativado", filtro sem resultado) mostram uma palavra curta, enorme, em minúsculas e roxo (ex.: "opa"), com um ponto de exclamação limão, e embaixo a mensagem da SPEC-03 e o botão, quando houver.
 - **RF-31 — Título da tela.** O título da área de trabalho é "Equipamentos", em Montserrat 700, roxo (D-063).
+- **RF-34 — Movimento padronizado (D-068).** Todas as animações usam as durações e a curva dos tokens:
+  - os cards surgem de baixo para cima, em sequência, quando entram na tela ao rolar a página;
+  - os botões têm o mesmo comportamento em todo o projeto: ao passar o mouse, o fundo é preenchido, o botão sobe de leve e o ícone cresce; ao clicar, o botão encolhe de leve;
+  - as janelas surgem e somem suavemente;
+  - as listas de opções descem suavemente.
+
+  Com `prefers-reduced-motion`, as durações viram zero e tudo aparece na hora.
+- **RF-35 — Ícone da aba (D-067).** Uma gota branca sobre um quadrado roxo arredondado. É um ícone do tema do projeto (água), não um logotipo, e por isso não contraria a RF-32. É o único arquivo com cores fora de `tokens.css`, porque a aba não lê variáveis CSS.
 - **RNF-03 — Contraste.** Todo texto atinge contraste mínimo de 4,5:1 (WCAG AA). O ciano nunca é cor de texto sobre fundo branco (contraste 1,6:1).
 - **RNF-04 — Uma fonte de verdade.** Nenhum componente usa cor, fonte, raio ou sombra fora dos tokens.
 
@@ -79,6 +87,10 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 | `--raio-card` | `12px` | cards e janelas | — |
 | `--raio-pilula` | `16px` | selos de status e selo "Desativado" (igual ao site) | — |
 | `--sombra-card` | `0 2px 8px rgba(130, 10, 209, 0.08)` | cards | — |
+| `--sombra-card-destaque` | `0 8px 24px rgba(130, 10, 209, 0.16)` | card sob o mouse, listas de opções | — |
+| `--duracao-rapida`, `--duracao-media`, `--duracao-lenta` | `150ms`, `250ms`, `450ms` | botões e campos; janelas e listas; surgimento dos cards | — |
+| `--atraso-cascata` | `70ms` | intervalo entre um card e o próximo | — |
+| `--curva` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | todas as animações | — |
 | `--espaco-1` a `--espaco-6` | `4, 8, 12, 16, 24, 32 px` | espaçamentos | — |
 
 ## Componentes
@@ -88,10 +100,11 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 | Botão principal (fora do cabeçalho) | fundo `--cor-primaria`, texto branco Montserrat 600 14 px; ao passar o mouse, `--cor-primaria-escura` |
 | Botão secundário | fundo branco, contorno 2 px `--cor-primaria`, texto `--cor-primaria` |
 | Botão de perigo ("Excluir" e confirmação) | contorno e texto `--status-critico`; na confirmação, fundo `--status-critico` e texto branco |
-| Card | fundo branco, raio 12 px, `--sombra-card`, faixa de 4 px à esquerda na cor do status; nome em Montserrat 600; tipo e data em `--cor-texto-suave` |
+| Card | fundo branco, contorno de 1 px `--cor-borda`, raio 12 px, `--sombra-card` (`--sombra-card-destaque` sob o mouse), 32 px entre os cards, faixa de 4 px à esquerda na cor do status; nome em Montserrat 600; tipo e data em `--cor-texto-suave` |
 | Selo de status | pílula com fundo `--status-*-fundo` e texto na cor forte do status, Montserrat 600 12 px |
 | Card desativado | fundo `--status-desativado-fundo`, faixa cinza, selo "DESATIVADO" em pílula, botão "Reativar" secundário |
 | Campo de busca | fundo branco, borda `--cor-borda`, raio 8 px; ao receber foco, borda `--cor-primaria` |
+| Lista de opções | fundo branco, contorno `--cor-borda`, raio 8 px; a opção sob o mouse fica em `--cor-fundo`; status com um ponto na cor dele. Em navegadores sem suporte a `appearance: base-select`, aparece a lista padrão do sistema |
 | Seletor Ativos/Desativados | dois botões colados; o selecionado com fundo `--cor-primaria` e texto branco |
 | Janela do formulário | fundo branco, raio 12 px, título Montserrat 700, botões principal e secundário |
 | Mensagens (sucesso/erro) | faixa no canto da tela com as cores de status (sucesso = verde, erro = vermelho) |
@@ -107,10 +120,11 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 - **CA-06.5** — Dado o computador sem internet, quando a tela abrir pelo Docker, então as fontes Montserrat e Open Sans aparecem corretamente.
 - **CA-06.6** — Dada uma busca em andamento, quando vista, então aparece o arco ciano girando; com `prefers-reduced-motion`, o arco fica parado.
 - **CA-06.7** — Dada a lista sem equipamentos, quando vista, então aparece a palavra grande em minúsculas com a exclamação limão, a mensagem da SPEC-03 e o botão de cadastrar.
+- **CA-06.8** — Dada uma lista maior que a tela, quando a página for rolada, então os cards surgem à medida que entram na tela; com `prefers-reduced-motion`, já aparecem prontos.
 
 ## Fora do escopo
 - Modo escuro.
-- Animações além de transições curtas (passar o mouse, abrir janela).
+- Animações além das descritas na RF-34.
 - Fotos do espaço da empresa e ilustrações do site.
 - Fundo da tela inteira em ciano (como nos posts): fica para peças de divulgação, não para uma tela de uso contínuo.
 
@@ -127,3 +141,4 @@ O objetivo é que o avaliador reconheça a identidade da empresa. As regras da S
 - 17/12/2026 — v0.2: referências do Instagram incorporadas (RF-28 a RF-31); PA-19 a PA-23 aprovadas (D-050 a D-054); PA-18 em esclarecimento.
 - 17/12/2026 — v1.0: aprovada. RF-28 a RF-31 aprovados (D-055); logotipo oficial da LODE no cabeçalho (D-056, RF-32).
 - 17/12/2026 — v1.1: rótulo de seção retirado e título "Equipamentos" com inicial maiúscula (RF-27, RF-31, D-063).
+- 17/12/2026 — v1.2: RF-34 e RF-35, "MANUTENÇÕES" no cabeçalho, cards com contorno e mais espaço, listas de opções (D-067, D-068).
