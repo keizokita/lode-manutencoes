@@ -1,7 +1,7 @@
 import { onMounted, ref, watch } from 'vue'
 
 import * as api from '@/services/api'
-import type { DadosEquipamento, Equipamento } from '@/types/equipamento'
+import type { DadosEquipamento, Equipamento, Status } from '@/types/equipamento'
 
 export interface Aviso {
   tipo: 'sucesso' | 'erro'
@@ -73,6 +73,18 @@ export function useEquipamentos() {
   const editar = (id: number, dados: DadosEquipamento) =>
     executar(api.editar(id, dados), 'Equipamento atualizado')
 
+  // As ações do card não têm onde mostrar o erro, então ele vira um aviso.
+  async function executarNoCard(operacao: Promise<unknown>, sucesso: string) {
+    try {
+      await executar(operacao, sucesso)
+    } catch (erro) {
+      aviso.value = { tipo: 'erro', texto: (erro as Error).message }
+    }
+  }
+
+  const alterarStatus = (id: number, status: Status) =>
+    executarNoCard(api.alterarStatus(id, status), 'Status alterado')
+
   onMounted(carregar)
 
   return {
@@ -86,5 +98,6 @@ export function useEquipamentos() {
     carregar,
     cadastrar,
     editar,
+    alterarStatus,
   }
 }

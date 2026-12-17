@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-import type { DadosEquipamento, Equipamento, ErroResponse } from '@/types/equipamento'
+import type { DadosEquipamento, Equipamento, ErroResponse, Status } from '@/types/equipamento'
 
 const FALHA_DE_CONEXAO = 'Não foi possível concluir a operação. Tente novamente'
 
@@ -36,4 +36,8 @@ export function cadastrar(dados: DadosEquipamento) {
 
 export function editar(id: number, dados: DadosEquipamento) {
   return http.put(`/${id}`, dados)
+}
+
+export function alterarStatus(id: number, status: Status) {
+  return http.patch(`/${id}/status`, { status })
 }

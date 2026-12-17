@@ -24,6 +24,7 @@ const {
   carregar,
   cadastrar,
   editar,
+  alterarStatus,
 } = useEquipamentos()
 
 const cadastrando = ref(false)
@@ -64,7 +65,11 @@ const emEdicao = ref<Equipamento | null>(null)
 
     <ul v-else class="lista">
       <li v-for="equipamento in equipamentos" :key="equipamento.id">
-        <EquipamentoCard :equipamento="equipamento" @editar="emEdicao = equipamento" />
+        <EquipamentoCard
+          :equipamento="equipamento"
+          @editar="emEdicao = equipamento"
+          @alterar-status="(status) => alterarStatus(equipamento.id, status)"
+        />
       </li>
     </ul>
   </main>

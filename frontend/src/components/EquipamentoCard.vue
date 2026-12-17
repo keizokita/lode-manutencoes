@@ -4,13 +4,23 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed } from 'vue'
 
 import { CORES_STATUS, ROTULOS_STATUS, ROTULOS_TIPO } from '@/constants/rotulos'
-import type { Equipamento } from '@/types/equipamento'
+import type { Equipamento, Status } from '@/types/equipamento'
 import { formatarData } from '@/utils/formatarData'
 
 const props = defineProps<{ equipamento: Equipamento }>()
-const emit = defineEmits<{ editar: [] }>()
+const emit = defineEmits<{ editar: []; alterarStatus: [status: Status] }>()
 
 const cores = computed(() => CORES_STATUS[props.equipamento.status])
+
+const outrosStatus = computed(() =>
+  (Object.keys(ROTULOS_STATUS) as Status[]).filter((status) => status !== props.equipamento.status),
+)
+
+function escolherStatus(evento: Event) {
+  const campo = evento.target as HTMLSelectElement
+  emit('alterarStatus', campo.value as Status)
+  campo.value = ''
+}
 </script>
 
 <template>
@@ -21,6 +31,16 @@ const cores = computed(() => CORES_STATUS[props.equipamento.status])
     <p>
       <span class="selo">{{ ROTULOS_STATUS[equipamento.status] }}</span>
     </p>
+    <select
+      class="campo"
+      :aria-label="`Alterar status de ${equipamento.nome}`"
+      @change="escolherStatus"
+    >
+      <option value="" selected disabled>Alterar status</option>
+      <option v-for="status in outrosStatus" :key="status" :value="status">
+        {{ ROTULOS_STATUS[status] }}
+      </option>
+    </select>
     <div class="acoes">
       <button type="button" class="botao botao--secundario" @click="emit('editar')">
         <FontAwesomeIcon :icon="faPen" /> Editar
@@ -51,12 +71,14 @@ const cores = computed(() => CORES_STATUS[props.equipamento.status])
   color: var(--cor-texto-suave);
 }
 
+.campo {
+  margin-top: auto;
+}
+
 .acoes {
   display: flex;
   flex-wrap: wrap;
   gap: var(--espaco-2);
-  margin-top: auto;
-  padding-top: var(--espaco-2);
 }
 
 .selo {
