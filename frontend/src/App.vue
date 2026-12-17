@@ -166,7 +166,7 @@ const emExclusao = ref<Equipamento | null>(null)
 .lista {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: var(--espaco-4);
+  gap: var(--espaco-6);
   margin: 0;
   padding: 0;
   list-style: none;
