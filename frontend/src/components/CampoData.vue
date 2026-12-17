@@ -9,8 +9,6 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { computed, ref, useTemplateRef } from 'vue'
 
-import { formatarData } from '@/utils/formatarData'
-
 defineOptions({ inheritAttrs: false })
 /** aaaa-mm-dd, como no <input type="date"> */
 const data = defineModel<string | null>({ required: true })
@@ -50,6 +48,10 @@ function deslocar(inicio: Date, meses: number) {
   const outro = new Date(inicio)
   outro.setMonth(outro.getMonth() + meses)
   return outro
+}
+
+function porExtenso(iso: string) {
+  return new Date(`${iso}T00:00`).toLocaleDateString('pt-BR', { dateStyle: 'long' })
 }
 
 function aoAlternar(evento: ToggleEvent) {
@@ -96,7 +98,7 @@ function escolher(dia: string) {
           type="button"
           class="dia"
           :style="indice === 0 ? { gridColumnStart: mes.getDay() + 1 } : undefined"
-          :aria-label="formatarData(dia)"
+          :aria-label="porExtenso(dia)"
           :aria-pressed="dia === data"
           :aria-current="dia === hoje ? 'date' : undefined"
           @click="escolher(dia)"
