@@ -1,0 +1,31 @@
+package br.com.lode.manutencoes.equipamento.service;
+
+import br.com.lode.manutencoes.equipamento.domain.Equipamento;
+import br.com.lode.manutencoes.equipamento.dto.EquipamentoCadastroRequest;
+import br.com.lode.manutencoes.equipamento.dto.EquipamentoResponse;
+import br.com.lode.manutencoes.equipamento.exception.NomeEmUsoException;
+import br.com.lode.manutencoes.equipamento.repository.EquipamentoRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Orquestra as operações e verifica a unicidade do nome (ADR-0003, ADR-0005). */
+@Service
+public class EquipamentoService {
+
+	private final EquipamentoRepository repository;
+
+	public EquipamentoService(EquipamentoRepository repository) {
+		this.repository = repository;
+	}
+
+	@Transactional
+	public EquipamentoResponse cadastrar(EquipamentoCadastroRequest request) {
+		Equipamento equipamento = new Equipamento(request.nome(), request.tipo(), request.dataInstalacao(),
+				request.status());
+		if (repository.existsByNomeNormalizadoAndAtivoTrue(equipamento.getNomeNormalizado())) {
+			throw new NomeEmUsoException();
+		}
+		return EquipamentoResponse.de(repository.save(equipamento));
+	}
+
+}

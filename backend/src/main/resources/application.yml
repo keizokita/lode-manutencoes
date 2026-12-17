@@ -9,6 +9,11 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+  jackson:
+    datatype:
+      enum:
+        # Sem isto, "tipo": 0 seria aceito como BOMBA (RN-03, RN-05)
+        fail-on-numbers-for-enums: true
 
 server:
   port: 8080
