@@ -89,7 +89,8 @@ const emExclusao = ref<Equipamento | null>(null)
       <button type="button" class="botao" @click="cadastrando = true">Cadastrar equipamento</button>
     </EstadoVazio>
 
-    <ul v-else class="lista">
+    <!-- A chave muda a cada filtro aplicado: os cards são recriados e surgem de novo (RF-34) -->
+    <ul v-else :key="JSON.stringify(filtrosAplicados)" class="lista">
       <li v-for="equipamento in equipamentos" :key="equipamento.id" v-surgir>
         <EquipamentoCard
           :equipamento="equipamento"
