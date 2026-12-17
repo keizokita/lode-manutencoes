@@ -1,0 +1,125 @@
+%% Gerado a partir do código em backend/src/main/java (SPEC-07, RF-44). Getters e métodos privados ficam de fora.
+classDiagram
+    direction TB
+
+    class EquipamentoController {
+        +listar(String ativo, String nome, Status status) List~EquipamentoResponse~
+        +buscarPorId(Long id) EquipamentoResponse
+        +cadastrar(EquipamentoCadastroRequest request) EquipamentoResponse
+        +editar(Long id, EquipamentoEdicaoRequest request) EquipamentoResponse
+        +alterarStatus(Long id, AlteracaoStatusRequest request) EquipamentoResponse
+        +desativar(Long id) void
+        +reativar(Long id) EquipamentoResponse
+    }
+
+    class EquipamentoService {
+        +listar(boolean ativo, String nome, Status status) List~EquipamentoResponse~
+        +buscarPorId(Long id) EquipamentoResponse
+        +cadastrar(EquipamentoCadastroRequest request) EquipamentoResponse
+        +editar(Long id, EquipamentoEdicaoRequest request) EquipamentoResponse
+        +alterarStatus(Long id, Status novoStatus) EquipamentoResponse
+        +desativar(Long id) void
+        +reativar(Long id) EquipamentoResponse
+    }
+
+    class EquipamentoRepository {
+        <<interface>>
+        +findByAtivoAndNomeNormalizadoContainingAndStatusInOrderByNomeNormalizadoAscIdAsc(...) List~Equipamento~
+        +existsByNomeNormalizadoAndAtivoTrue(String nomeNormalizado) boolean
+        +existsByNomeNormalizadoAndAtivoTrueAndIdNot(String nomeNormalizado, Long id) boolean
+    }
+
+    class Equipamento {
+        <<entidade>>
+        -Long id
+        -String nome
+        -String nomeNormalizado
+        -Tipo tipo
+        -LocalDate dataInstalacao
+        -Status status
+        -boolean ativo
+        +Equipamento(String nome, Tipo tipo, LocalDate dataInstalacao, Status status)
+        +editar(String nome, Tipo tipo, LocalDate dataInstalacao) void
+        +alterarStatus(Status novoStatus) void
+        +desativar() void
+        +reativar() void
+    }
+
+    class Tipo {
+        <<enum>>
+        BOMBA
+        PAINEL
+        TUBULACAO
+        RESERVATORIO
+        VALVULA
+        FILTRO
+        HIDROMETRO
+        SENSOR_NIVEL
+    }
+
+    class Status {
+        <<enum>>
+        OPERACIONAL
+        MANUTENCAO_NECESSARIA
+        CRITICO
+    }
+
+    class EquipamentoCadastroRequest {
+        <<record>>
+        String nome
+        Tipo tipo
+        LocalDate dataInstalacao
+        Status status
+    }
+
+    class EquipamentoEdicaoRequest {
+        <<record>>
+        String nome
+        Tipo tipo
+        LocalDate dataInstalacao
+    }
+
+    class AlteracaoStatusRequest {
+        <<record>>
+        Status status
+    }
+
+    class EquipamentoResponse {
+        <<record>>
+        Long id
+        String nome
+        Tipo tipo
+        LocalDate dataInstalacao
+        Status status
+        boolean ativo
+        +de(Equipamento equipamento)$ EquipamentoResponse
+    }
+
+    class DadoInvalidoException {
+        <<exceção>>
+        -String campo
+    }
+    class RegraNegocioException {
+        <<exceção>>
+    }
+    class NomeEmUsoException {
+        <<exceção>>
+    }
+    class EquipamentoNaoEncontradoException {
+        <<exceção>>
+    }
+
+    EquipamentoController --> EquipamentoService : usa
+    EquipamentoController ..> EquipamentoCadastroRequest : recebe
+    EquipamentoController ..> EquipamentoEdicaoRequest : recebe
+    EquipamentoController ..> AlteracaoStatusRequest : recebe
+    EquipamentoService --> EquipamentoRepository : usa
+    EquipamentoService ..> Equipamento : chama as regras
+    EquipamentoService ..> EquipamentoResponse : devolve
+    EquipamentoService ..> NomeEmUsoException : lança
+    EquipamentoService ..> EquipamentoNaoEncontradoException : lança
+    EquipamentoRepository ..> Equipamento : lê e grava
+    Equipamento --> Tipo
+    Equipamento --> Status
+    Equipamento ..> DadoInvalidoException : lança
+    Equipamento ..> RegraNegocioException : lança

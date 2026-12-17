@@ -2,7 +2,32 @@
 
 Projeto: módulo de equipamentos da "Lode Manutenções" (teste técnico, Java + Spring Boot, Vue 3, PostgreSQL).
 Metodologia: SDD. **Spec (o quê) → Arquitetura (como) → Implementação.**
-Todas as specs estão **Aprovadas** (SPEC-00 a SPEC-06). Decisões e motivos: `docs/registro-de-decisoes.md`.
+Todas as specs estão **Aprovadas** (SPEC-00 a SPEC-07). Decisões e motivos: `docs/registro-de-decisoes.md`.
+
+---
+
+## Para quem vai avaliar
+**O que é SDD.** Spec-Driven Development: antes do código, escreve-se *o que* o sistema faz (specs) e só depois *como* (ADRs). O código implementa as specs, e quem implementou aqui foi um agente de IA. As seções 2 e 3 deste arquivo são instruções para esse agente.
+
+**Por que esses nomes.**
+- Cada arquivo segue o padrão `NN-tema.md`. O número é a **ordem de dependência**: a 01 depende da 00, a 02 depende da 01, e assim por diante. Em caso de conflito, vale a de número menor.
+- **00 — Constituição** vem do GitHub Spec Kit: são os princípios e limites fixos que valem para todas as outras specs. É a única que cita tecnologia.
+- As demais seguem as atividades do teste: 01 domínio (o Equipamento e suas regras), 02 API, 03 interface, 04 qualidade (testes), 05 versionamento e entrega. Depois vieram 06 identidade visual e 07 documentação para quem vai avaliar.
+- Toda spec tem o mesmo esqueleto: cabeçalho (status, versão, origem no teste), contexto, requisitos, regras, critérios de aceite, casos de borda e histórico.
+
+**Glossário dos IDs.** Os IDs são únicos no projeto inteiro e aparecem nas specs, nos testes e nos commits.
+| Prefixo | Significa | Exemplo |
+|---|---|---|
+| P | Princípio da Constituição | P-04 — o servidor é a fonte da verdade |
+| RN | Regra de negócio | RN-07 — alteração de status |
+| RF / RNF | Requisito funcional / não funcional | RF-05 — alterar status |
+| CA | Critério de aceite (Dado / Quando / Então) | CA-01.6 — recusa o mesmo status |
+| T | Teste | T-02 — testa RN-07 |
+| PA | Pergunta em aberto, já resolvida | PA-04 |
+| D | Decisão no registro | D-048 — filtros no servidor |
+| AQ | Pendência de arquitetura, resolvida por uma ADR | AQ-01 → ADR-0010 |
+
+Exemplo de rastreio: a regra RN-07 tem os critérios CA-01.5 a CA-01.7, que são cobertos pelo teste T-02. Os commits dessa parte citam `[SPEC-01]` ou `[SPEC-04]`.
 
 ---
 
@@ -19,6 +44,7 @@ Leia **todas**, nesta ordem, antes de escrever qualquer código. Cada spec depen
 | 5 | `04-qualidade.md` | Testes T-01 a T-10 e a quais critérios atendem | 01, 02 |
 | 6 | `05-versionamento-entrega.md` | Padrão de commits, branches, entrega | 00 |
 | 7 | `06-identidade-visual.md` | Identidade visual baseada na LODE: tokens, fontes, logotipo, componentes | 03 |
+| 8 | `07-documentacao-avaliador.md` | Guias para quem vai avaliar: commits, banco, decisões, prompts, specs, código | todas |
 
 Se duas specs parecerem se contradizer, vale a de número **menor** (a 01 manda na 02, que manda na 03). Registre a contradição e pergunte ao usuário.
 
@@ -31,7 +57,7 @@ Siga as fases na ordem. **Não comece uma fase antes de terminar a anterior.** A
 ### Fase 0 — Leitura
 O repositório já começa com `README.md` (imagem de arquitetura no topo), `CLAUDE.md` e `docs/`. O primeiro commit leva esses arquivos como estão.
 
-- [ ] Ler as 7 specs na ordem da seção 1.
+- [ ] Ler as 8 specs na ordem da seção 1.
 - [ ] Ler `docs/registro-de-decisoes.md`.
 
 ### Fase 1 — Arquitetura (decidida)
@@ -81,7 +107,13 @@ Spec: 05.
 - [ ] README final, mantendo a imagem `docs/imagens/arquitetura.png` no topo e completando o README inicial que já existe (como rodar, stack, decisões, link para as specs, evoluções futuras)
 - [ ] Tutorial do avaliador "Como testar em 5 minutos" (SPEC-05, RF-20)
 - [ ] Conferir CA-05.1 a CA-05.4
-- [ ] Tag `v1.0.0`
+- [ ] **Não** criar a tag ainda: ela fica para o fim da Fase 8.
+
+### Fase 7 — Documentação para quem vai avaliar (parte do agente)
+Spec: 07. Nesta ordem: RF-37 (commits e skill smart-commit) → RF-38 (banco de dados) → RF-44 (diagrama de classes em PNG) → RF-39 (mapa das classes) → RF-40 (relato do agente). Respeite a RF-41: não reescreva os documentos já escritos pelo Claude. Ao terminar, pare e entregue o relatório.
+
+### Fase 8 — Mesclagem e entrega
+Só depois da revisão do usuário. RF-42 (seção "Para quem vai avaliar" no README) e RF-43 (consolidação). Por último, a tag de entrega (SPEC-05).
 
 ---
 
@@ -89,7 +121,7 @@ Spec: 05.
 
 1. **Não invente.** Não crie campos, valores, endpoints, telas, regras ou mensagens que não estejam nas specs.
 2. **Na dúvida, pare e pergunte.** Se algo não estiver nas specs, ou estiver ambíguo, pergunte ao usuário antes de decidir. Não preencha lacunas com suposições.
-3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-071).
+3. **Não altere specs sozinho.** Mudanças em specs precisam de aprovação do usuário e são registradas em `docs/registro-de-decisoes.md` (próximo ID livre: D-080).
 4. **Cite os IDs.** Commits citam a spec (`[SPEC-02]`). Testes citam o critério na descrição (`CA-01.1`).
 5. **Uma coisa por vez.** Siga a ordem das fases e das listas. Não adiante funcionalidades de fases seguintes.
 6. **Fora do escopo** (não implemente): ordens de serviço, login, histórico de status, paginação, testes de front-end.

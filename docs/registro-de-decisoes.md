@@ -225,7 +225,7 @@ SPEC-06 v1.0 **aprovada**.
 
 ---
 
-## Passo 4 — Desenvolvimento (17/12/2026)
+## Implementação — decisões do desenvolvimento (17/12/2026)
 
 | ID | Decisão | Status | Motivo |
 |---|---|---|---|
@@ -243,3 +243,39 @@ SPEC-06 v1.0 **aprovada**.
 | D-068 | Movimento padronizado por tokens (RF-34), cards com contorno e mais espaço, listas de opções estilizadas e "MANUTENÇÕES" em maiúsculas. As listas usam o `<select>` nativo com `appearance: base-select` | **Aprovada** (pedido do usuário) | O `<select>` nativo mantém teclado e leitor de tela sem biblioteca; navegadores sem suporte mostram a lista padrão |
 | D-069 | Os cards surgem de novo a cada resultado de busca ou filtro, e a opção sob o mouse nas listas ganha realce lilás (token `--cor-realce`) | **Aprovada** (pedido do usuário) | O realce anterior quase não se distinguia do branco. O surgimento vale para todos os filtros, para o movimento ser o mesmo |
 | D-070 | Calendário próprio no campo de data (RF-36), com os rótulos "Abrir calendário", "Mês anterior", "Próximo mês", "Ano anterior" e "Próximo ano" | **Aprovada** (pedido do usuário; desenho escolhido no desenvolvimento) | O calendário do navegador não aceita estilo. O campo continua sendo `<input type="date">`, então a digitação e o leitor de tela funcionam como antes, sem biblioteca |
+
+---
+
+## Passo 4 — Extras para quem vai avaliar (17/12/2026)
+
+> Renumeração aprovada pelo usuário em 17/12/2026: este passo foi planejado com os IDs D-057 a D-065 e RF-34 a RF-41, que o desenvolvimento já tinha usado. Aqui eles são D-071 a D-079 e RF-37 a RF-44.
+
+**Status do passo:** Planejamento concluído
+
+Tópicos trazidos pelo usuário: formato dos commits (skill smart-commit, criada por ele); modelagem do banco com imagem no README; histórico das principais decisões; principais prompts e o raciocínio por trás deles; explicação das specs e dos nomes; como acessar o banco; onde estão as principais classes do back-end; motivação da organização de pastas do back e do front.
+
+| ID | Proposta | Status |
+|---|---|---|
+| D-071 | README como vitrine, com uma seção "Para quem vai avaliar" que aponta para guias curtos em `docs/` | Em debate |
+| D-072 | Juntar "principais classes" e "organização de pastas" num único `docs/guia-do-codigo.md` | Em debate |
+| D-073 | Juntar "modelagem" e "acesso ao banco" num único `docs/banco-de-dados.md`, com diagrama em Mermaid | Em debate |
+| D-074 | Adminer no Docker Compose, num perfil opcional, para abrir o banco pelo navegador (vira ADR-0014) | Em debate |
+| D-075 | Formato do pedido: SPEC-07 (o quê, com critérios de aceite) + prompt curto apontando para ela | Em debate |
+| D-076 | Divisão: documentos que não dependem do código são escritos agora, nesta conversa; os que dependem do código ficam com o agente, numa Fase 7 antes da tag `v1.0.0` | Em debate |
+
+### Rodada de debate 7 (17/12/2026)
+| ID | Decisão | Status |
+|---|---|---|
+| D-071 | README como vitrine + seção "Para quem vai avaliar" com links para guias em `docs/` | **Aprovada** (não comentada) |
+| D-072 | `docs/guia-do-codigo.md` junta organização de pastas (motivação) e mapa das classes | **Aprovada** (não comentada) |
+| D-073 | `docs/banco-de-dados.md` junta modelagem e acesso. **Mudou:** a modelagem vai como **imagem PNG** (`docs/imagens/modelo-banco.png`), a pedido do usuário; o Mermaid fica só como versão em texto dentro do guia | **Aprovada** |
+| D-074 | Adminer no Docker Compose (perfil opcional) | **Rejeitada** (o usuário seguiu sem objeção a recomendação). O usuário pediu opinião, lembrando que exigiria tutorial e justificativa. Recomendação do Claude: **não incluir**. Quem avalia já sabe usar `psql` e DBeaver, o guia do banco já traz comandos prontos, e o Adminer seria um serviço, uma credencial exposta e um tutorial a mais para algo que não faz parte do teste (P-02) |
+| D-075 | SPEC-07 + prompt curto para o agente | **Aprovada** (não comentada) |
+| D-076 | Claude escreve agora o que não depende do código; o agente faz a parte que depende do código (Fase 7); depois as duas partes são **mescladas** de forma organizada e concisa | **Aprovada**, com o passo de mesclagem pedido pelo usuário |
+| D-077 | A skill smart-commit (criada pelo usuário) vai para o repositório em `.claude/skills/smart-commit/`, e o próprio agente de desenvolvimento a copia e explica | **Aprovada** |
+| D-078 | `docs/prompts/` inclui o pedido inicial do usuário (onde o SDD começou), além dos prompts do agente | **Aprovada** |
+| D-079 | Diagrama de classes UML do back-end em PNG, em `docs/guia-do-codigo.md`, gerado pelo agente a partir do código real (SPEC-07, RF-44). Complementa o modelo do banco, não o substitui: o banco mostra como os dados ficam guardados; o diagrama mostra que as regras vivem nos métodos da entidade | **Aprovada** |
+
+**Passo 4 concluído** na parte de planejamento. Falta a execução (Fase 7, agente) e a mesclagem (Fase 8).
+
+Parte do Claude entregue em 17/12/2026: `docs/decisoes-principais.md`; `docs/prompts/` (README com o raciocínio, 01 planejamento, 02 back-end, 03 front-end); seção "Para quem vai avaliar" em `docs/specs/README.md`; motivação das pastas em `docs/guia-do-codigo.md`; imagem `docs/imagens/modelo-banco.png` (desenhada a partir da ADR-0006); SPEC-07; Fases 7 e 8 no índice. A tag de entrega passou do fim da Fase 6 para o fim da Fase 8.

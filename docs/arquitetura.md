@@ -38,7 +38,12 @@ A estrutura abaixo é a decisão registrada. O agente de desenvolvimento segue e
 ├── backend/
 ├── frontend/
 ├── docs/
-│   ├── specs/                  SPEC-00 a SPEC-06
+│   ├── specs/                  SPEC-00 a SPEC-07
+│   ├── prompts/                prompts do projeto e o raciocínio por trás deles
+│   ├── decisoes-principais.md  as 10 decisões que mais definem o projeto
+│   ├── guia-do-codigo.md       organização e mapa das classes
+│   ├── banco-de-dados.md       modelo e acesso ao banco (Fase 7)
+│   ├── commits.md              padrão de commits e skill smart-commit (Fase 7)
 │   ├── adr/                    ADR-0001 a ADR-0013
 │   ├── arquitetura.md          este arquivo
 │   └── registro-de-decisoes.md
